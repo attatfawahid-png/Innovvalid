@@ -463,6 +463,21 @@ tr:last-child td{border-bottom:0}
 #ev .cm-row .ev-mail{grid-column:1/-1;margin-bottom:6px}
 .app-body #ev button.cm-del{width:38px;height:38px;margin:0;padding:0;background:transparent;color:var(--er);box-shadow:none;border:1px solid color-mix(in srgb,var(--er) 35%,transparent);display:grid;place-items:center}
 .app-body #ev button.cm-add{background:transparent;color:var(--ac);box-shadow:none;border:1px dashed var(--ac);margin-top:4px}
+#appShell[data-stage="home"] .tabs,#appShell[data-stage="home"] .app-body,#appShell[data-stage="home"] .stage-back,#appShell[data-stage="pre"] .tabs,#appShell[data-stage="pre"] .app-body:not(#preView),#appShell[data-stage="label"] #preView,#appShell:not([data-stage="home"]) .stage-home,#appShell.is-member .stage-back{display:none!important}
+.stage-home{padding:24px 16px}
+.stage-home h3{margin:0 0 16px;text-align:center;font-size:18px;font-weight:900}
+.stage-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:640px){.stage-grid{grid-template-columns:1fr}}
+.stage-card{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:26px 18px;border:2px solid var(--bd);border-radius:18px;background:var(--card2);color:var(--tx);font-family:inherit;cursor:pointer;transition:all .2s}
+.stage-card:hover,.stage-card:focus-visible{border-color:var(--ac);transform:translateY(-2px);box-shadow:var(--shadow-xl)}
+.stage-card b{font-size:17px;font-weight:900}
+.stage-card span{font-size:12.5px;color:var(--mu);line-height:1.6;font-weight:600}
+.stage-card .stage-ic{font-size:40px;line-height:1.2}
+.stage-card .stage-n{color:var(--ac);font-weight:900}
+.stage-back{margin:12px 16px;border:1px solid var(--bd);background:var(--card);color:var(--ac);border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:800;font-size:12.5px;cursor:pointer;align-self:flex-start}
+#preView label{display:block;margin-bottom:10px}
+.pq-res{border:2px solid;border-radius:14px;padding:16px;margin-bottom:14px;line-height:1.8;font-size:13.5px}
+.pq-res b.big{display:block;font-size:17px;line-height:1.7;margin-bottom:6px}
 /* PRINT */
 #pr{display:none; white-space:pre-wrap; font-size:14px; line-height:1.9}
 @media print{
@@ -674,6 +689,37 @@ body.lang-fade{opacity:.5; transition:opacity .15s}
 
 <div class="app-shell" id="appShell" style="display:none">
       <div class="app-userbar"><div class="aub-who">👤 <b id="aubName"></b><span id="aubRole"></span></div><button type="button" id="btnLogout2" class="lo-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span data-i18n="btn_logout">تسجيل الخروج</span></button></div>
+      <div id="stageHome" class="stage-home">
+        <h3 data-i18n="sg_title"></h3>
+        <div class="stage-grid">
+          <button type="button" class="stage-card" data-stage-go="pre"><span class="stage-ic">💡</span><span class="stage-n" data-i18n="sg_step1"></span><b data-i18n="sg_pre"></b><span data-i18n="sg_pre_d"></span></button>
+          <button type="button" class="stage-card" data-stage-go="label"><span class="stage-ic">🏅</span><span class="stage-n" data-i18n="sg_step2"></span><b data-i18n="sg_label"></b><span data-i18n="sg_label_d"></span></button>
+        </div>
+      </div>
+      <button type="button" class="stage-back" data-stage-go="home" data-i18n="sg_back"></button>
+      <div class="app-body" id="preView">
+        <div class="c">
+          <h2 class="c-title"><span data-i18n="sg_pre"></span></h2>
+          <p class="n" style="margin-top:0" data-i18n="pq_hint"></p>
+          <div class="g">
+            <label><span data-i18n="pq_name"></span><input id="pq_name"></label>
+            <label><span data-i18n="pq_owner"></span><input id="pq_owner"></label>
+            <label><span data-i18n="f_email"></span><input id="pq_email" type="email" dir="ltr"></label>
+            <label><span data-i18n="f_phone"></span><input id="pq_phone" type="tel" dir="ltr"></label>
+          </div>
+          <label><span data-i18n="pq_idea"></span><textarea id="pq_idea" rows="3"></textarea></label>
+          <label><span data-i18n="pq_problem"></span><textarea id="pq_problem" rows="2"></textarea></label>
+          <label><span data-i18n="pq_solution"></span><textarea id="pq_solution" rows="2"></textarea></label>
+        </div>
+        <div class="c"><h2 class="c-title"><span data-i18n="pq_criteria"></span></h2><div id="pqCrit"></div>
+          <label><span data-i18n="c_notes"></span><textarea id="pq_notes" rows="2"></textarea></label>
+          <div id="pqErr" class="a-err"></div>
+          <button type="button" id="pqGo" data-i18n="pq_go"></button>
+          <button type="button" class="o" id="pqNew" data-i18n="pq_new"></button>
+        </div>
+        <div id="pqResult"></div>
+        <div class="c"><h2 class="c-title"><span data-i18n="pq_saved_h"></span></h2><div id="pqList"></div></div>
+      </div>
       <div class="tabs" role="tablist">
         <button class="on" data-t="a">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18M7 16l4-4 4 4 6-6"/></svg>
@@ -2600,6 +2646,80 @@ document.addEventListener('click',async function(e){
 });
 $q('infoClose').onclick=function(){$q('infoModal').classList.remove('on')};
 
+
+/* ---------- stage 1: preliminary idea evaluation ---------- */
+var PQ_T={
+ ar:{sg_title:'اختر نوع التقييم',sg_step1:'الخطوة 1',sg_step2:'الخطوة 2',sg_pre:'التقييم الأولي',sg_pre_d:'دراسة الفكرة: هل تستحق التسجيل في الحاضنة كمشروع مبتكر؟',sg_label:'تقييم الحصول على لابل',sg_label_d:'التحليل المالي ودراسة السوق والمنافسين ولجان التقييم والمناقشة',sg_back:'↩ العودة لاختيار التقييم',
+  pq_hint:'املأ معلومات الفكرة، ثم قيّم كل معيار. تُحسب النتيجة من إجاباتك على المعايير.',pq_name:'اسم المشروع',pq_owner:'صاحب المشروع',pq_idea:'وصف الفكرة',pq_problem:'المشكلة التي تعالجها',pq_solution:'الحل المقترح',pq_criteria:'معايير دراسة الفكرة',pq_go:'📊 دراسة الفكرة وإصدار القرار',pq_new:'فكرة جديدة',pq_saved_h:'🗂️ الأفكار المدروسة',pq_empty:'لا توجد أفكار مدروسة بعد.',pq_need:'أدخل اسم المشروع وصاحبه ووصف الفكرة والمشكلة والحل، وأجب على كل المعايير.',pq_choose:'اختر',
+  pq_acc:'✅ مقبولة للتسجيل في الحاضنة كمشروع مبتكر',pq_rev:'🟠 تحتاج إلى تحسين قبل التسجيل',pq_rej:'🔴 غير مقبولة للتسجيل حالياً',pq_score:'النتيجة',pq_weak:'نقاط يجب تحسينها',pq_noinn:'لا تُقبل فكرة دون عنصر ابتكار.',pq_next:'🏅 الانتقال إلى تقييم اللابل',pq_copy:'نسخ القرار',pq_doc:'قرار التقييم الأولي للفكرة'},
+ fr:{sg_title:'Choisissez l’évaluation',sg_step1:'Étape 1',sg_step2:'Étape 2',sg_pre:'Évaluation préliminaire',sg_pre_d:'L’idée mérite-t-elle d’être inscrite à l’incubateur comme projet innovant ?',sg_label:'Évaluation pour le label',sg_label_d:'Analyse financière, marché, concurrents, comités et jurys',sg_back:'↩ Retour au choix',
+  pq_hint:'Renseignez l’idée puis notez chaque critère. Le résultat est calculé à partir de vos réponses.',pq_name:'Nom du projet',pq_owner:'Porteur du projet',pq_idea:'Description de l’idée',pq_problem:'Problème traité',pq_solution:'Solution proposée',pq_criteria:'Critères d’étude de l’idée',pq_go:'📊 Étudier l’idée et décider',pq_new:'Nouvelle idée',pq_saved_h:'🗂️ Idées étudiées',pq_empty:'Aucune idée étudiée.',pq_need:'Remplissez le nom, le porteur, l’idée, le problème, la solution et tous les critères.',pq_choose:'Choisir',
+  pq_acc:'✅ Acceptée à l’incubateur comme projet innovant',pq_rev:'🟠 À améliorer avant l’inscription',pq_rej:'🔴 Non acceptée pour le moment',pq_score:'Score',pq_weak:'Points à améliorer',pq_noinn:'Une idée sans innovation ne peut pas être acceptée.',pq_next:'🏅 Passer à l’évaluation du label',pq_copy:'Copier la décision',pq_doc:'Décision d’évaluation préliminaire'},
+ en:{sg_title:'Choose the evaluation',sg_step1:'Step 1',sg_step2:'Step 2',sg_pre:'Preliminary evaluation',sg_pre_d:'Does the idea deserve to join the incubator as an innovative project?',sg_label:'Label evaluation',sg_label_d:'Financials, market, competitors, evaluation and defense committees',sg_back:'↩ Back to selection',
+  pq_hint:'Describe the idea, then rate each criterion. The result is calculated from your answers.',pq_name:'Project name',pq_owner:'Project owner',pq_idea:'Idea description',pq_problem:'Problem addressed',pq_solution:'Proposed solution',pq_criteria:'Idea criteria',pq_go:'📊 Assess the idea',pq_new:'New idea',pq_saved_h:'🗂️ Assessed ideas',pq_empty:'No ideas assessed yet.',pq_need:'Fill in name, owner, idea, problem, solution and every criterion.',pq_choose:'Choose',
+  pq_acc:'✅ Accepted into the incubator as an innovative project',pq_rev:'🟠 Needs improvement before registration',pq_rej:'🔴 Not accepted for now',pq_score:'Score',pq_weak:'Points to improve',pq_noinn:'An idea without innovation cannot be accepted.',pq_next:'🏅 Continue to label evaluation',pq_copy:'Copy decision',pq_doc:'Preliminary idea decision'}
+};
+['ar','fr','en'].forEach(function(l){Object.assign(I18N[l],PQ_T[l])});
+var PQ_C=[
+ {k:'problem',w:15,q:['وضوح المشكلة وأهميتها','Clarté et importance du problème','Problem clarity and importance'],o:[['غير واضحة','Floue','Unclear'],['واضحة جزئياً','Partielle','Partly clear'],['واضحة ومهمة','Claire et importante','Clear and important']]},
+ {k:'innov',w:25,q:['درجة الابتكار','Degré d’innovation','Innovation level'],o:[['فكرة موجودة كما هي','Idée déjà existante','Already exists as is'],['تحسين على حلول موجودة','Amélioration de l’existant','Improves existing solutions'],['حل جديد ومتميز','Solution nouvelle','New and distinctive']]},
+ {k:'feas',w:15,q:['قابلية الإنجاز','Faisabilité','Feasibility'],o:[['صعبة جداً','Très difficile','Very hard'],['ممكنة بشروط','Possible sous conditions','Possible with conditions'],['ممكنة بوضوح','Clairement réalisable','Clearly feasible']]},
+ {k:'market',w:15,q:['السوق والفئة المستهدفة','Marché et cible','Market and target'],o:[['غير محددة','Non définie','Undefined'],['محددة جزئياً','Partiellement définie','Partly defined'],['محددة مع طلب واضح','Définie avec demande','Defined with clear demand']]},
+ {k:'value',w:10,q:['القيمة المضافة والأثر','Valeur ajoutée et impact','Added value and impact'],o:[['ضعيفة','Faible','Weak'],['متوسطة','Moyenne','Medium'],['قوية','Forte','Strong']]},
+ {k:'scale',w:10,q:['قابلية التوسع','Potentiel de croissance','Scalability'],o:[['محلية محدودة','Local limité','Local only'],['وطنية','Nationale','National'],['دولية','Internationale','International']]},
+ {k:'team',w:10,q:['الفريق وكفاءاته','Équipe et compétences','Team and skills'],o:[['فرد دون خبرة في المجال','Seul, sans expérience','Solo, no experience'],['كفاءات جزئية','Compétences partielles','Partial skills'],['فريق متكامل','Équipe complète','Complete team']]}
+];
+var PQ=[],PQ_ID=null,PQ_F=['name','owner','email','phone','idea','problem','solution','notes'];
+function li(){return LANG==='ar'?0:LANG==='fr'?1:2}
+function pqScore(a){return Math.round(PQ_C.reduce(function(s,c){return s+c.w*Number(a[c.k])/2},0))}
+function pqVerdict(a){var s=pqScore(a),v=s>=60?'acc':s>=40?'rev':'rej';if(v==='acc'&&Number(a.innov)===0)v='rev';return v}
+function pqAnswers(){var a={};PQ_C.forEach(function(c){a[c.k]=$q('pqc_'+c.k).value});return a}
+function pqCritDraw(a){
+ $q('pqCrit').innerHTML=PQ_C.map(function(c){return '<label>'+c.q[li()]+' <span class="n">('+c.w+'%)</span><select id="pqc_'+c.k+'"><option value="">'+t('pq_choose')+'</option>'+c.o.map(function(o,i){return '<option value="'+i+'"'+(String(a&&a[c.k])===String(i)?' selected':'')+'>'+o[li()]+'</option>'}).join('')+'</select></label>'}).join('');
+}
+function pqWeak(r){return PQ_C.filter(function(c){return Number(r.a[c.k])<2}).map(function(c){return c.q[li()]+': '+c.o[Number(r.a[c.k])][li()]})}
+function pqText(r){return [t('pq_doc'),INC?INC.name:'',t('pq_name')+': '+r.name,t('pq_owner')+': '+r.owner,t('pq_score')+': '+pqScore(r.a)+'/100',t('pq_'+pqVerdict(r.a))].concat(pqWeak(r).length?[t('pq_weak')+':'].concat(pqWeak(r).map(function(x){return '• '+x})):[]).concat(r.notes?[r.notes]:[]).join('\n')}
+function pqShow(r){
+ if(!r){$q('pqResult').innerHTML='';return}
+ var v=pqVerdict(r.a),col=v==='acc'?'var(--ok)':v==='rev'?'var(--wr)':'var(--er)',w=pqWeak(r);
+ $q('pqResult').innerHTML='<div class="pq-res" style="border-color:'+col+'"><b class="big" style="color:'+col+'">'+t('pq_'+v)+'</b>'+esc(r.name)+' — '+t('pq_score')+': <b>'+pqScore(r.a)+'/100</b>'+(Number(r.a.innov)===0?'<br>'+t('pq_noinn'):'')+(w.length?'<br><b>'+t('pq_weak')+':</b><br>'+w.map(function(x){return '• '+esc(x)}).join('<br>'):'')+
+ '<div class="row2" style="margin-top:10px"><button type="button" class="o" data-pq="copy" data-id="'+r.id+'" style="margin:0">'+t('pq_copy')+'</button>'+(v==='acc'?'<button type="button" data-pq="next" data-id="'+r.id+'" style="margin:0">'+t('pq_next')+'</button>':'')+'</div></div>';
+}
+function pqListDraw(){
+ $q('pqList').innerHTML=PQ.length?PQ.slice().sort(function(a,b){return b.at-a.at}).map(function(r){return '<div class="ev-li" style="flex-wrap:wrap"><div><b>'+esc(r.name)+'</b><div class="n" style="margin:0">'+esc(r.owner)+(r.cellName?' · '+esc(r.cellName):'')+' · '+pqScore(r.a)+'/100<br>'+t('pq_'+pqVerdict(r.a))+'</div></div><div><button type="button" class="mini" data-pq="open" data-id="'+r.id+'">'+t('open')+'</button> <button type="button" class="mini" data-pq="del" data-id="'+r.id+'">'+t('delete')+'</button></div></div>'}).join(''):'<p class="n" style="margin:0">'+t('pq_empty')+'</p>';
+}
+function pqFill(r){PQ_ID=r?r.id:null;PQ_F.forEach(function(k){$q('pq_'+k).value=r?(r[k]||''):''});pqCritDraw(r&&r.a);$q('pqErr').style.display='none';pqShow(r)}
+async function pqLoad(){
+ if(!ME||ME.role==='member')return;
+ var l=ME.role==='cell'?await Store.list('pre_'+ME.incId,'cellId',ME.cellKey):await Store.list('pre_'+ME.incId);
+ PQ=l.map(function(o){delete o._id;return o});pqListDraw();
+}
+function pqRedraw(){var a=$q('pqc_problem')?pqAnswers():null;pqCritDraw(a);pqListDraw();pqShow(PQ.find(function(x){return x.id===PQ_ID}))}
+function setStage(s){$q('appShell').dataset.stage=s;if(s==='pre')pqLoad().catch(function(){toast(t('e_store'))})}
+$q('pqGo').onclick=async function(){
+ var o={};PQ_F.forEach(function(k){o[k]=$q('pq_'+k).value.trim()});o.a=pqAnswers();
+ var bad=!o.name||!o.owner||!o.idea||!o.problem||!o.solution||PQ_C.some(function(c){return o.a[c.k]===''});
+ $q('pqErr').textContent=bad?t('pq_need'):'';$q('pqErr').style.display=bad?'block':'none';if(bad)return;
+ var old=PQ.find(function(x){return x.id===PQ_ID});
+ o.id=old?old.id:'q'+rnd(12);o.cellId=old?old.cellId:ME.cellKey;o.cellName=old?old.cellName:ME.cellName;o.by=ME.name;o.at=Date.now();
+ var b=this;b.disabled=true;
+ try{await Store.write('pre_'+ME.incId+'/'+o.id,o);if(old)PQ[PQ.indexOf(old)]=o;else PQ.push(o);PQ_ID=o.id;pqShow(o);pqListDraw();$q('pqResult').scrollIntoView({behavior:'smooth',block:'center'})}catch(e){toast(t('e_store'))}finally{b.disabled=false}
+};
+$q('pqNew').onclick=function(){pqFill(null)};
+$q('preView').addEventListener('click',async function(e){
+ var b=e.target.closest('[data-pq]');if(!b)return;var r=PQ.find(function(x){return x.id===b.dataset.id});if(!r)return;var k=b.dataset.pq;
+ if(k==='copy')cpy2(pqText(r),function(){toast(t('copied_ok'))},function(){});
+ else if(k==='open'){pqFill(r);$q('pqResult').scrollIntoView({behavior:'smooth',block:'center'})}
+ else if(k==='del'){
+  if(!b.dataset.c){b.dataset.c=1;b.textContent=t('confirm_delete');setTimeout(function(){b.dataset.c='';b.textContent=t('delete')},3000);return}
+  try{await Store.del('pre_'+ME.incId+'/'+r.id);PQ.splice(PQ.indexOf(r),1);if(PQ_ID===r.id)pqFill(null);pqListDraw()}catch(er){toast(t('e_store'))}}
+ else if(k==='next'){
+  W=null;LR=null;CID=null;fname='';$('f').value='';$('fs').textContent=t('no_file');$('res').style.display='none';
+  $('mp').value=r.name;$('mn').value=r.owner;$('me').value=r.email||'';$('mph').value=r.phone||'';$('pb').value=$('pb').tagName==='SELECT'?$('pb').value:r.problem;
+  setStage('label');document.querySelector('.tabs button[data-t="a"]').click();$q('appShell').scrollIntoView({behavior:'smooth'})}
+});
+document.querySelectorAll('[data-stage-go]').forEach(function(b){b.onclick=function(){setStage(b.dataset.stageGo)}});
+
 /* ---------- team tab ---------- */
 function memberRow(a){
  return '<div class="mrow"><div><b>'+esc(a.name)+'</b> <span class="n">'+esc(a.email)+(a.phone?' · '+esc(a.phone):'')+'</span>'+(a.active===false?' <span class="badge-off">'+t('tm_off')+'</span>':'')+'</div>'+
@@ -2711,6 +2831,7 @@ async function enter(acc){
  var dir=ME.role==='director';
  document.querySelectorAll('.tabs button').forEach(function(b){var d=b.dataset.t;b.style.display=(d==='team')?(dir?'flex':'none'):((d==='d'||d==='k'||d==='s')&&!dir?'none':'')});
  var mem=ME.role==='member';
+ $q('appShell').classList.toggle('is-member',mem);pqFill(null);PQ=[];pqListDraw();setStage(mem?'label':'home');
  if(mem)document.querySelectorAll('.tabs button').forEach(function(b){b.style.display=b.dataset.t==='ev'?'flex':'none'});
  $q('pcellWrap').style.display=dir?'':'none';
  document.querySelector('.tabs button[data-t="'+(mem?'ev':'a')+'"]').click();
@@ -2816,7 +2937,7 @@ $q('tmImport').onclick=function(){
 };
 
 var _al=applyLang;
-applyLang=function(l){_al(l);try{modeBadge();chip();if(ME)evDraw();if(ME&&ME.role==='director')teamDraw()}catch(e){}};
+applyLang=function(l){_al(l);try{modeBadge();chip();if(ME){evDraw();pqRedraw()}if(ME&&ME.role==='director')teamDraw()}catch(e){}};
 
 /* boot */
 (async function(){
