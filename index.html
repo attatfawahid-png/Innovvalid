@@ -478,6 +478,55 @@ tr:last-child td{border-bottom:0}
 #preView label{display:block;margin-bottom:10px}
 .pq-res{border:2px solid;border-radius:14px;padding:16px;margin-bottom:14px;line-height:1.8;font-size:13.5px}
 .pq-res b.big{display:block;font-size:17px;line-height:1.7;margin-bottom:6px}
+.pq-ev{display:block;font-size:11.5px;color:var(--mu);margin:4px 0 0;line-height:1.7}
+.pq-miss select{border-color:var(--wr)!important;border-width:2px!important}
+#appShell[data-stage="set"] .tabs,#appShell[data-stage="set"] .app-body:not(#setView),#appShell[data-stage="label"] #setView,#appShell:not(.is-dir) .stage-set{display:none!important}
+.stage-home .stage-set{display:block;width:100%;margin:14px 0 0;padding:14px;font-size:14px;font-family:inherit;font-weight:800;color:var(--ac);background:var(--card);border:1px dashed var(--ac);border-radius:12px;cursor:pointer}
+.set-item{border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:12px;background:var(--card2)}
+.set-item label{display:block;margin-bottom:8px}
+.set-row{display:grid;grid-template-columns:minmax(0,1fr) 100px;gap:8px}
+.set-lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media (max-width:640px){.set-lv{grid-template-columns:1fr}}
+#setView .set-item .set-ko{display:flex;align-items:center;gap:8px;margin:0}
+#setView .set-item .set-ko input{width:auto;margin:0}
+.app-body #setView button.cm-add,.app-body#setView button.cm-add{background:transparent;color:var(--ac);box-shadow:none;border:1px dashed var(--ac)}
+.pre-tabs{
+  display:flex; gap:2px; padding:8px; overflow-x:auto;
+  background:var(--bg-soft); border-bottom:1px solid var(--bd);
+  scrollbar-width:none;
+}
+.pre-tabs::-webkit-scrollbar{display:none}
+.pre-tabs button{
+  flex-shrink:0; margin:0; padding:11px 20px; font-size:13.5px; font-weight:700;
+  background:transparent; color:var(--tx2); border:0;
+  border-radius:10px; cursor:pointer; transition:all .2s;
+  white-space:nowrap; font-family:inherit;
+  display:flex; align-items:center; gap:7px;
+}
+.pre-tabs button:hover{color:var(--ac); background:color-mix(in srgb,var(--ac) 5%, transparent)}
+.pre-tabs button.on{background:var(--card); color:var(--ac); box-shadow:var(--shadow-sm)}
+.pre-tabs button svg{width:16px;height:16px}
+#appShell[data-stage="home"] .pre-tabs,#appShell[data-stage="label"] .pre-tabs{display:none!important}
+#preView[data-pane="eval"]>#pqListBox,#preView[data-pane="eval"]>#pqCritView,#preView[data-pane="list"]>:not(#pqListBox),#preView[data-pane="crit"]>:not(#pqCritView){display:none!important}
+#preTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}
+#preTabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;white-space:normal;text-align:center;min-width:0}
+#preTabs button svg{width:24px;height:24px}
+.sd-box{margin-top:12px;padding-top:12px;border-top:1px solid var(--bd)}
+.sd-box textarea,.sd-box input{width:100%}
+#preView .sd-box textarea{line-height:1.8}
+.sd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media (max-width:640px){.sd-grid{grid-template-columns:1fr}}
+.sd-a{display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;border-radius:12px;background:var(--ac);color:#fff!important;font-weight:800;font-size:13px;text-decoration:none;cursor:pointer}
+.sd-a.wa{background:#1b8f4d}
+.app-body .sd-grid button{margin:0}
+.fm-row{margin-bottom:12px}
+.fm-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;font-size:12.5px;color:var(--ac)}
+.app-body .fm-top .mini{width:auto;margin:0}
+.fm-cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px}
+.fm-cells input,.fm-crit input{width:100%;min-width:0;margin:0}
+#preView .fm-crit{border:1px solid var(--bd);border-radius:12px;padding:10px;margin-bottom:10px}
+#preView .fm-crit label{margin-bottom:6px}
+.fm-head{text-align:center;font-size:12.5px;margin:0 0 8px}
 /* PRINT */
 #pr{display:none; white-space:pre-wrap; font-size:14px; line-height:1.9}
 @media print{
@@ -695,9 +744,43 @@ body.lang-fade{opacity:.5; transition:opacity .15s}
           <button type="button" class="stage-card" data-stage-go="pre"><span class="stage-ic">💡</span><span class="stage-n" data-i18n="sg_step1"></span><b data-i18n="sg_pre"></b><span data-i18n="sg_pre_d"></span></button>
           <button type="button" class="stage-card" data-stage-go="label"><span class="stage-ic">🏅</span><span class="stage-n" data-i18n="sg_step2"></span><b data-i18n="sg_label"></b><span data-i18n="sg_label_d"></span></button>
         </div>
+        
       </div>
       <button type="button" class="stage-back" data-stage-go="home" data-i18n="sg_back"></button>
+      <div class="pre-tabs" id="preTabs">
+        <button type="button" data-pane="eval"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span data-i18n="pt_eval"></span></button>
+        <button type="button" data-pane="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg><span data-i18n="pt_list"></span></button>
+        <button type="button" data-pane="crit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg><span data-i18n="pt_crit"></span></button>
+      </div>
+      <div class="app-body" id="setView">
+        <div class="c">
+          <h2 class="c-title"><span data-i18n="set_h"></span></h2>
+          <p class="n" style="margin-top:0" data-i18n="set_hint"></p>
+          <label><span data-i18n="set_head"></span><textarea id="setHead" rows="4"></textarea></label>
+          <label><span data-i18n="set_title"></span><input id="setTitle"></label>
+          <div id="setList"></div>
+          <button type="button" class="cm-add" id="setAdd" data-i18n="set_add"></button>
+          <div class="ev-avg" id="setTotal" style="margin-top:12px"></div>
+          <div class="g">
+            <label><span data-i18n="set_acc"></span><input id="setAcc" type="number" min="1" max="100"></label>
+            <label><span data-i18n="fm_cond_th"></span><input id="setCond" type="number" min="1" max="100"></label>
+            <label><span data-i18n="set_rev"></span><input id="setRev" type="number" min="0" max="99"></label>
+          </div>
+          <label><span data-i18n="set_types"></span><textarea id="setTypes" rows="3"></textarea></label>
+          <label><span data-i18n="set_foot"></span><textarea id="setFoot" rows="3"></textarea></label>
+          <div id="setErr" class="a-err"></div>
+          <button type="button" id="setSave" data-i18n="set_save"></button>
+          <button type="button" class="o" id="setReset" data-i18n="set_reset"></button>
+        </div>
+        <div class="c"><p class="n" style="margin-top:0" data-i18n="set_label_hint"></p><button type="button" class="o" id="setLabel" data-i18n="set_label_btn"></button></div>
+      </div>
       <div class="app-body" id="preView">
+        <div class="c">
+          <h2 class="c-title"><span data-i18n="up_h"></span></h2>
+          <label class="up"><span data-i18n="up_btn"></span><input id="pqFile" type="file" accept=".docx,.pptx,.ppsx,.pdf,.txt,.odt,.odp,.xlsx,.doc,.ppt"></label>
+          <div id="pqFileMsg" class="n" data-i18n="up_hint"></div>
+          <details id="pqRawBox" class="n" style="display:none"><summary data-i18n="up_raw"></summary><textarea id="pqRaw" rows="10" readonly></textarea></details>
+        </div>
         <div class="c">
           <h2 class="c-title"><span data-i18n="sg_pre"></span></h2>
           <p class="n" style="margin-top:0" data-i18n="pq_hint"></p>
@@ -711,14 +794,21 @@ body.lang-fade{opacity:.5; transition:opacity .15s}
           <label><span data-i18n="pq_problem"></span><textarea id="pq_problem" rows="2"></textarea></label>
           <label><span data-i18n="pq_solution"></span><textarea id="pq_solution" rows="2"></textarea></label>
         </div>
-        <div class="c"><h2 class="c-title"><span data-i18n="pq_criteria"></span></h2><div id="pqCrit"></div>
+        <div class="c"><h2 class="c-title"><span data-i18n="fm_sup"></span></h2><div id="fmSup"></div><div class="a-err" id="fmDup" data-i18n="fm_dup"></div><button type="button" class="cm-add" id="fmAddSup" data-i18n="fm_addsup"></button></div>
+        <div class="c"><h2 class="c-title"><span data-i18n="fm_team"></span></h2><p class="n" style="margin-top:0" data-i18n="fm_teamnote"></p><div id="fmTeam"></div><button type="button" class="cm-add" id="fmAddTeam" data-i18n="fm_addteam"></button></div>
+        <div class="c"><div class="fm-head" id="fmHead"></div><p class="fm-head"><b id="fmTitle"></b></p><h2 class="c-title"><span data-i18n="pq_criteria"></span></h2><div id="pqCrit"></div>
+          <div class="ev-avg" id="fmTotal"></div>
+          <label><span data-i18n="fm_type"></span><select id="fmType"></select></label>
+          <label><span data-i18n="fm_dec"></span><select id="fmDec"></select></label>
           <label><span data-i18n="c_notes"></span><textarea id="pq_notes" rows="2"></textarea></label>
           <div id="pqErr" class="a-err"></div>
           <button type="button" id="pqGo" data-i18n="pq_go"></button>
           <button type="button" class="o" id="pqNew" data-i18n="pq_new"></button>
+          <p class="n" id="fmFoot" style="white-space:pre-line"></p>
         </div>
         <div id="pqResult"></div>
-        <div class="c"><h2 class="c-title"><span data-i18n="pq_saved_h"></span></h2><div id="pqList"></div></div>
+        <div class="c" id="pqCritView"></div>
+        <div class="c" id="pqListBox"><h2 class="c-title"><span data-i18n="pq_saved_h"></span></h2><div id="pqList"></div></div>
       </div>
       <div class="tabs" role="tablist">
         <button class="on" data-t="a">
@@ -770,7 +860,7 @@ body.lang-fade{opacity:.5; transition:opacity .15s}
   <label class="up">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
     <span data-i18n="upload_doc">اختر ملف Word أو PDF أو نص</span>
-    <input id="mf" type="file" accept=".docx,.pdf,.txt,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/pdf,text/plain">
+    <input id="mf" type="file" accept=".docx,.pptx,.ppsx,.pdf,.txt,.odt,.odp,.xlsx,.doc,.ppt">
   </label>
   <textarea id="mt" rows="4" data-i18n-placeholder="paste_market" placeholder="أو الصق نص دراسة السوق هنا" style="margin-top:12px"></textarea>
   <button type="button" class="o" id="mx" data-i18n="extract_btn">استخراج من النص الملصق</button>
@@ -2042,21 +2132,65 @@ function fillM(o){var s=[];
  if(o.comps.length){document.querySelectorAll("#cl .cr").forEach(function(r){if(!r.querySelector(".cn").value.trim())r.remove()});
   o.comps.forEach(function(c){addC();var r=$("cl").lastChild;r.querySelector(".cn").value=c.n;r.querySelector(".ct").value=c.t;r.querySelector(".cq").value=c.p||"";r.querySelector(".cd").value=c.d||""})}
  $("ms").textContent=t('extract_ok')+o.src+" "+t('sources_word')+"، "+o.iv+" "+t('interviews_word')+"، "+o.comps.length+" "+t('competitors_word')+"."+t('review_hint');}
-function pdfT(buf){return new Promise(function(res,rej){function go(){try{var L2=window.pdfjsLib;L2.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";L2.getDocument({data:buf}).promise.then(async function(d){var out=[];for(var i=1;i<=d.numPages;i++){var tc=await(await d.getPage(i)).getTextContent(),y=null,ln="";tc.items.forEach(function(it){var yy=Math.round(it.transform[5]);if(y!==null&&Math.abs(yy-y)>3){out.push(ln);ln=""}y=yy;ln+=it.str+" "});out.push(ln)}res(out.map(function(x){return x.trim()}))}).catch(rej)}catch(e){rej(e)}}
+function pdfLines(items){
+ var rows=[];
+ items.forEach(function(it){if(!it.str)return;var y=it.transform[5],r=rows.find(function(r){return Math.abs(r.y-y)<=3});if(!r)rows.push(r={y:y,i:[]});r.i.push(it)});
+ rows.sort(function(a,b){return b.y-a.y});
+ return rows.map(function(r){
+  var all=r.i.map(function(x){return x.str}).join(""),rtl=(all.match(/[\u0590-\u08FF\uFB1D-\uFEFC]/g)||[]).length>(all.match(/[A-Za-zÀ-ÿ]/g)||[]).length;
+  var v=r.i.slice().sort(function(a,b){return a.transform[4]-b.transform[4]});
+  if(rtl){v.reverse();
+   var isL=function(x){return /[A-Za-z0-9À-ÿ\u0660-\u0669]/.test(x.str)&&!/[\u0621-\u064A\uFB50-\uFEFC]/.test(x.str)},isA=function(x){return /[\u0621-\u064A\uFB50-\uFEFC]/.test(x.str)};
+   for(var s=0;s<v.length;s++){if(!isL(v[s]))continue;var e=s;for(var k=s+1;k<v.length&&!isA(v[k]);k++)if(isL(v[k]))e=k;
+    var run=v.slice(s,e+1).reverse();for(var m=0;m<run.length;m++)v[s+m]=run[m];s=e}
+  }
+  var line="",prev=null;
+  v.forEach(function(x){if(prev){var l=prev.transform[4]<x.transform[4]?prev:x,h=l===prev?x:prev,gap=h.transform[4]-(l.transform[4]+l.width),size=Math.abs(x.transform[3])||x.height||10;if(gap>size*0.2&&!/\s$/.test(line)&&!/^\s/.test(x.str))line+=" "}line+=x.str.normalize("NFKC");prev=x});
+  return line.replace(/\s+/g," ").replace(/ (?=[\u064B-\u065F])/g,"").trim()});
+}
+function pdfT(buf){return new Promise(function(res,rej){function go(){try{var L2=window.pdfjsLib;L2.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";L2.getDocument({data:buf}).promise.then(async function(d){var out=[];for(var i=1;i<=d.numPages;i++){var tc=await(await d.getPage(i)).getTextContent();pdfLines(tc.items).forEach(function(l){out.push(l)})}res(out.map(function(x){return x.trim()}))}).catch(rej)}catch(e){rej(e)}}
  if(window.pdfjsLib)return go();var s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";s.onload=go;s.onerror=function(){rej(new Error("PDF reader failed"))};document.head.appendChild(s)})}
 async function docT(buf){var z=unz(buf),x=await ent(z,"word/document.xml");if(!x)throw new Error("Invalid docx");var d=new DOMParser().parseFromString(x,"application/xml"),tf=function(n){return Array.prototype.map.call(n.querySelectorAll("t"),function(t2){return t2.textContent}).join("")};
- var paras=[],tables=[];d.querySelectorAll("p").forEach(function(p){paras.push(tf(p))});
+ var paras=[],tables=[];d.querySelectorAll("p").forEach(function(p){var st=p.querySelector("pStyle");if(st&&/heading|titre|^[1-6]$/i.test(st.getAttribute("w:val")||""))paras.push("\u0001");paras.push(tf(p))});
  d.querySelectorAll("tbl").forEach(function(t2){var rows=[];t2.querySelectorAll("tr").forEach(function(tr){var c=[];tr.querySelectorAll("tc").forEach(function(tc){c.push(tf(tc))});rows.push(c)});tables.push(rows)});return{paras:paras,tables:tables}}
+function xmlOf(x){return new DOMParser().parseFromString(x,"application/xml")}
+function txOf(n){return Array.prototype.map.call(n.getElementsByTagName("*"),function(e){return e.localName==="t"?e.textContent:""}).join("")}
+async function pptT(buf){var z=unz(buf),ns=Object.keys(z.M).filter(function(k){return /^ppt\/slides\/slide\d+\.xml$/.test(k)}).sort(function(a,b){return a.match(/\d+/)[0]-b.match(/\d+/)[0]});if(!ns.length)throw new Error("Invalid pptx");
+ var paras=[],tables=[];
+ for(var i=0;i<ns.length;i++){
+  var d=xmlOf(await ent(z,ns[i])),shapes=[];
+  Array.prototype.forEach.call(d.getElementsByTagName("*"),function(e){
+   if(e.localName==="tbl")tables.push(Array.prototype.map.call(e.querySelectorAll("tr"),function(tr){return Array.prototype.map.call(tr.querySelectorAll("tc"),txOf)}));
+   if(!(e.prefix==="p"&&(e.localName==="sp"||e.localName==="graphicFrame")))return;
+   var ls=[];Array.prototype.forEach.call(e.getElementsByTagName("*"),function(p){if(p.localName!=="p"||p.prefix!=="a")return;
+    var cur="";Array.prototype.forEach.call(p.getElementsByTagName("*"),function(x){if(x.localName==="t")cur+=x.textContent;else if(x.localName==="br"){ls.push(cur);cur=""}});ls.push(cur)});
+   ls=ls.map(function(x){return x.normalize("NFKC").replace(/ـ/g,"").trim()}).filter(Boolean);
+   if(!ls.length)return;
+   var h=headOf(ls[0]);if(h&&(h.k==="owner"||h.k==="sup")&&!h.rest&&ls.length>1)ls=[ls[0].replace(/[:：]\s*$/,"")+": "+ls.slice(1).join("، ")];
+   shapes.push(ls)});
+  /* a slide title is often stored after its body in the file: put the title first */
+  var heads=shapes.filter(function(l){return l.length===1&&l[0].length<70&&headOf(l[0])&&!headOf(l[0]).rest});
+  if(heads.length===1)shapes=heads.concat(shapes.filter(function(l){return l!==heads[0]}));
+  shapes.forEach(function(l){paras.push.apply(paras,l)});paras.push("\u0001")}
+ return{paras:paras,tables:tables}}
+async function odfT(buf){var z=unz(buf),x=await ent(z,"content.xml");if(!x)throw new Error("Invalid file");return{paras:Array.prototype.filter.call(xmlOf(x).getElementsByTagName("*"),function(e){return e.localName==="p"||e.localName==="h"}).map(function(e){return e.textContent}),tables:[]}}
+async function readDoc(f){
+ var ex=(f.name.split(".").pop()||"").toLowerCase();
+ if(ex==="doc"||ex==="ppt")throw new Error(t('doc_old'));
+ var b=await new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(r.result)};r.onerror=function(){rej(new Error(t('file_error')))};r.readAsArrayBuffer(f)}),o;
+ if(ex==="txt")o={paras:new TextDecoder().decode(b).split(/\r?\n/),tables:[]};
+ else if(ex==="docx")o=await docT(b);
+ else if(ex==="pptx"||ex==="ppsx")o=await pptT(b);
+ else if(ex==="odt"||ex==="odp")o=await odfT(b);
+ else if(ex==="pdf")o={paras:await pdfT(b),tables:[]};
+ else if(ex==="xlsx"){var w=await rdx(b),p=[];w.SheetNames.forEach(function(n){w.Sheets[n].forEach(function(r){p.push(r.filter(function(c){return c!=null}).join(" "))})});o={paras:p,tables:[]}}
+ else throw new Error(t('doc_type'));
+ o.paras=o.paras.map(function(x){return String(x).normalize("NFKC").replace(/ـ/g,"").trim()});
+ if(o.paras.join("").replace(/\u0001/g,"").length<20)throw new Error(t('doc_empty'));
+ return o}
 $("mx").onclick=function(){var t2=$("mt").value;if(t2.trim().length<20){$("ms").textContent=t('paste_more');return}fillM(mine(t2.split(/\n/),[]))};
-$("mf").onchange=function(e){var f=e.target.files[0];if(!f)return;$("ms").textContent=t('file_reading');var ex=(f.name.split(".").pop()||"").toLowerCase(),r=new FileReader();
- r.onerror=function(){$("ms").textContent=t('file_error')};
- r.onload=function(ev){var b=ev.target.result,pm;
-  if(ex==="txt")pm=Promise.resolve({paras:new TextDecoder().decode(b).split(/\n/),tables:[]});
-  else if(ex==="docx")pm=docT(b);
-  else if(ex==="pdf")pm=pdfT(b).then(function(p){return{paras:p,tables:[]}});
-  else{$("ms").textContent="⚠️ Format not supported.";return}
-  pm.then(function(o){if(o.paras.join("").trim().length<20){$("ms").textContent="⚠️ No text found.";return}fillM(mine(o.paras,o.tables))}).catch(function(er){$("ms").textContent=t('file_error')+": "+er.message})};
- r.readAsArrayBuffer(f)};
+$("mf").onchange=function(e){var f=e.target.files[0];if(!f)return;$("ms").textContent=t('file_reading');
+ readDoc(f).then(function(o){fillM(mine(o.paras,o.tables))}).catch(function(er){$("ms").textContent=t('file_error')+": "+er.message})};
 
 var REM=[
 [/أخطاء صيغ/,"صحّح الخلايا التي تظهر فيها #ERROR أو #REF."],
@@ -2651,74 +2785,450 @@ $q('infoClose').onclick=function(){$q('infoModal').classList.remove('on')};
 var PQ_T={
  ar:{sg_title:'اختر نوع التقييم',sg_step1:'الخطوة 1',sg_step2:'الخطوة 2',sg_pre:'التقييم الأولي',sg_pre_d:'دراسة الفكرة: هل تستحق التسجيل في الحاضنة كمشروع مبتكر؟',sg_label:'تقييم الحصول على لابل',sg_label_d:'التحليل المالي ودراسة السوق والمنافسين ولجان التقييم والمناقشة',sg_back:'↩ العودة لاختيار التقييم',
   pq_hint:'املأ معلومات الفكرة، ثم قيّم كل معيار. تُحسب النتيجة من إجاباتك على المعايير.',pq_name:'اسم المشروع',pq_owner:'صاحب المشروع',pq_idea:'وصف الفكرة',pq_problem:'المشكلة التي تعالجها',pq_solution:'الحل المقترح',pq_criteria:'معايير دراسة الفكرة',pq_go:'📊 دراسة الفكرة وإصدار القرار',pq_new:'فكرة جديدة',pq_saved_h:'🗂️ الأفكار المدروسة',pq_empty:'لا توجد أفكار مدروسة بعد.',pq_need:'أدخل اسم المشروع وصاحبه ووصف الفكرة والمشكلة والحل، وأجب على كل المعايير.',pq_choose:'اختر',
-  pq_acc:'✅ مقبولة للتسجيل في الحاضنة كمشروع مبتكر',pq_rev:'🟠 تحتاج إلى تحسين قبل التسجيل',pq_rej:'🔴 غير مقبولة للتسجيل حالياً',pq_score:'النتيجة',pq_weak:'نقاط يجب تحسينها',pq_noinn:'لا تُقبل فكرة دون عنصر ابتكار.',pq_next:'🏅 الانتقال إلى تقييم اللابل',pq_copy:'نسخ القرار',pq_doc:'قرار التقييم الأولي للفكرة'},
+  pq_acc:'✅ مقبولة للتسجيل في الحاضنة كمشروع مبتكر',pq_rev:'🟠 تحتاج إلى تحسين قبل التسجيل',pq_rej:'🔴 غير مقبولة للتسجيل حالياً',pq_score:'النتيجة',pq_weak:'نقاط يجب تحسينها',pq_noinn:'لا يمكن القبول لأن معياراً إقصائياً نال أدنى درجة:',pq_next:'🏅 الانتقال إلى تقييم اللابل',pq_copy:'نسخ القرار',pq_doc:'قرار التقييم الأولي للفكرة'},
  fr:{sg_title:'Choisissez l’évaluation',sg_step1:'Étape 1',sg_step2:'Étape 2',sg_pre:'Évaluation préliminaire',sg_pre_d:'L’idée mérite-t-elle d’être inscrite à l’incubateur comme projet innovant ?',sg_label:'Évaluation pour le label',sg_label_d:'Analyse financière, marché, concurrents, comités et jurys',sg_back:'↩ Retour au choix',
   pq_hint:'Renseignez l’idée puis notez chaque critère. Le résultat est calculé à partir de vos réponses.',pq_name:'Nom du projet',pq_owner:'Porteur du projet',pq_idea:'Description de l’idée',pq_problem:'Problème traité',pq_solution:'Solution proposée',pq_criteria:'Critères d’étude de l’idée',pq_go:'📊 Étudier l’idée et décider',pq_new:'Nouvelle idée',pq_saved_h:'🗂️ Idées étudiées',pq_empty:'Aucune idée étudiée.',pq_need:'Remplissez le nom, le porteur, l’idée, le problème, la solution et tous les critères.',pq_choose:'Choisir',
-  pq_acc:'✅ Acceptée à l’incubateur comme projet innovant',pq_rev:'🟠 À améliorer avant l’inscription',pq_rej:'🔴 Non acceptée pour le moment',pq_score:'Score',pq_weak:'Points à améliorer',pq_noinn:'Une idée sans innovation ne peut pas être acceptée.',pq_next:'🏅 Passer à l’évaluation du label',pq_copy:'Copier la décision',pq_doc:'Décision d’évaluation préliminaire'},
+  pq_acc:'✅ Acceptée à l’incubateur comme projet innovant',pq_rev:'🟠 À améliorer avant l’inscription',pq_rej:'🔴 Non acceptée pour le moment',pq_score:'Score',pq_weak:'Points à améliorer',pq_noinn:'Acceptation impossible : critère éliminatoire au niveau le plus bas :',pq_next:'🏅 Passer à l’évaluation du label',pq_copy:'Copier la décision',pq_doc:'Décision d’évaluation préliminaire'},
  en:{sg_title:'Choose the evaluation',sg_step1:'Step 1',sg_step2:'Step 2',sg_pre:'Preliminary evaluation',sg_pre_d:'Does the idea deserve to join the incubator as an innovative project?',sg_label:'Label evaluation',sg_label_d:'Financials, market, competitors, evaluation and defense committees',sg_back:'↩ Back to selection',
   pq_hint:'Describe the idea, then rate each criterion. The result is calculated from your answers.',pq_name:'Project name',pq_owner:'Project owner',pq_idea:'Idea description',pq_problem:'Problem addressed',pq_solution:'Proposed solution',pq_criteria:'Idea criteria',pq_go:'📊 Assess the idea',pq_new:'New idea',pq_saved_h:'🗂️ Assessed ideas',pq_empty:'No ideas assessed yet.',pq_need:'Fill in name, owner, idea, problem, solution and every criterion.',pq_choose:'Choose',
-  pq_acc:'✅ Accepted into the incubator as an innovative project',pq_rev:'🟠 Needs improvement before registration',pq_rej:'🔴 Not accepted for now',pq_score:'Score',pq_weak:'Points to improve',pq_noinn:'An idea without innovation cannot be accepted.',pq_next:'🏅 Continue to label evaluation',pq_copy:'Copy decision',pq_doc:'Preliminary idea decision'}
+  pq_acc:'✅ Accepted into the incubator as an innovative project',pq_rev:'🟠 Needs improvement before registration',pq_rej:'🔴 Not accepted for now',pq_score:'Score',pq_weak:'Points to improve',pq_noinn:'Cannot be accepted: an eliminatory criterion got the lowest level:',pq_next:'🏅 Continue to label evaluation',pq_copy:'Copy decision',pq_doc:'Preliminary idea decision'}
 };
 ['ar','fr','en'].forEach(function(l){Object.assign(I18N[l],PQ_T[l])});
-var PQ_C=[
- {k:'problem',w:15,q:['وضوح المشكلة وأهميتها','Clarté et importance du problème','Problem clarity and importance'],o:[['غير واضحة','Floue','Unclear'],['واضحة جزئياً','Partielle','Partly clear'],['واضحة ومهمة','Claire et importante','Clear and important']]},
- {k:'innov',w:25,q:['درجة الابتكار','Degré d’innovation','Innovation level'],o:[['فكرة موجودة كما هي','Idée déjà existante','Already exists as is'],['تحسين على حلول موجودة','Amélioration de l’existant','Improves existing solutions'],['حل جديد ومتميز','Solution nouvelle','New and distinctive']]},
- {k:'feas',w:15,q:['قابلية الإنجاز','Faisabilité','Feasibility'],o:[['صعبة جداً','Très difficile','Very hard'],['ممكنة بشروط','Possible sous conditions','Possible with conditions'],['ممكنة بوضوح','Clairement réalisable','Clearly feasible']]},
- {k:'market',w:15,q:['السوق والفئة المستهدفة','Marché et cible','Market and target'],o:[['غير محددة','Non définie','Undefined'],['محددة جزئياً','Partiellement définie','Partly defined'],['محددة مع طلب واضح','Définie avec demande','Defined with clear demand']]},
- {k:'value',w:10,q:['القيمة المضافة والأثر','Valeur ajoutée et impact','Added value and impact'],o:[['ضعيفة','Faible','Weak'],['متوسطة','Moyenne','Medium'],['قوية','Forte','Strong']]},
- {k:'scale',w:10,q:['قابلية التوسع','Potentiel de croissance','Scalability'],o:[['محلية محدودة','Local limité','Local only'],['وطنية','Nationale','National'],['دولية','Internationale','International']]},
- {k:'team',w:10,q:['الفريق وكفاءاته','Équipe et compétences','Team and skills'],o:[['فرد دون خبرة في المجال','Seul, sans expérience','Solo, no experience'],['كفاءات جزئية','Compétences partielles','Partial skills'],['فريق متكامل','Équipe complète','Complete team']]}
+/* ---------- the incubator form (criteria) ---------- */
+var FM_T={
+ ar:{fm_sup:'الأساتذة المؤطرين',fm_team:'فريق المشروع',fm_teamnote:'إذا كان الطالب/الطلبة من UFC أو خارجي(ين) تتم الإشارة لذلك. العضو 1 هو رئيس الفريق.',fm_addsup:'+ إضافة مؤطر',fm_addteam:'+ إضافة عضو',fm_rm:'🗑️ حذف',fm_full:'الاسم واللقب',fm_spec:'التخصص',fm_fac:'الكلية أو المعهد / الجامعة',fm_phone:'رقم الهاتف',fm_birth:'تاريخ ومكان الميلاد',fm_level:'المستوى الدراسي',fm_origin:'الانتماء (UFC / خارجي)',fm_lead:'رئيس الفريق',fm_dup:'⚠️ مؤطران من نفس التخصص: لا يُسمح بذلك إلا للضرورة العلمية.',fm_note:'الملاحظة',fm_total:'المجموع',fm_type:'نوع المشروع',fm_dec:'القرار (تمنحه المنصة، ويمكن تعديله)',fm_decis:'القرار',fm_auto:'قرار المنصة تلقائياً',fm_cond_th:'«مقبول بتحفظ» ابتداءً من (%)',set_e3:'رتّب العتبات: «تحفظ» أقل من «مقبول بتحفظ»، وهذه لا تتجاوز «القبول»، وكلها بين 0 و 100.',ai_given:'العلامة الآلية: ',ai_none:'لا يوجد دليل في الملف، مُنحت أدنى علامة.',ai_sum:' · مُنحت العلامات آلياً: ',fm_acc:'مقبول',fm_cond:'مقبول بتحفظ',fm_res:'تحفظ',fm_rej:'مرفوض',fm_need:' واختر نوع المشروع.',fm_word:'⬇️ تحميل الاستمارة (Word)',fm_print:'🖨️ طباعة الاستمارة',
+  set_h:'⚙️ استمارة ومعايير جامعتك',set_hint:'تحكّم في ترويسة الاستمارة وعنوانها ومعاييرها وعلاماتها حسب جامعتك. التعديل لا يغيّر الأفكار المحفوظة إلا عند إعادة دراستها.',set_head:'ترويسة الاستمارة: الجامعة والحاضنة (سطر لكل عنوان)',set_title:'عنوان الاستمارة',set_types:'أنواع المشاريع (سطر لكل نوع)',set_foot:'ملاحظات أسفل الاستمارة',set_max:'العلامة القصوى',set_opts:'خيارات التنقيط (اختياري، سطر لكل خيار: العلامة | الوصف)',set_acc:'القبول ابتداءً من (%)',set_rev:'«تحفظ» ابتداءً من (%) (وأقل منه مرفوض)',set_total:'مجموع العلامات القصوى: ',set_reset:'استرجاع الاستمارة الأصلية (ثم احفظ)',set_e1:'أكمل عنوان الاستمارة ونوع مشروع واحد على الأقل ونص كل معيار، والعلامة القصوى بين 1 و 100.',set_e2:'خيارات التنقيط غير صحيحة: سطران على الأقل بصيغة «العلامة | الوصف» وبعلامة لا تتجاوز القصوى.'},
+ fr:{fm_sup:'Enseignants encadrants',fm_team:'Équipe du projet',fm_teamnote:'Indiquer si les étudiants sont de l’UFC ou externes. Le membre 1 est le chef d’équipe.',fm_addsup:'+ Ajouter un encadrant',fm_addteam:'+ Ajouter un membre',fm_rm:'🗑️ Supprimer',fm_full:'Nom et prénom',fm_spec:'Spécialité',fm_fac:'Faculté / institut / université',fm_phone:'Téléphone',fm_birth:'Date et lieu de naissance',fm_level:'Niveau d’études',fm_origin:'Rattachement (UFC / externe)',fm_lead:'Chef d’équipe',fm_dup:'⚠️ Deux encadrants de même spécialité : seulement en cas de nécessité scientifique.',fm_note:'Observation',fm_total:'Total',fm_type:'Type de projet',fm_dec:'Décision (donnée par la plateforme, modifiable)',fm_decis:'Décision',fm_auto:'Décision automatique',fm_cond_th:'« Accepté avec réserve » à partir de (%)',set_e3:'Seuils : réserve < accepté avec réserve ≤ accepté (0 à 100).',ai_given:'Note automatique : ',ai_none:'Aucun élément dans le fichier : note minimale.',ai_sum:' · notes automatiques : ',fm_acc:'Accepté',fm_cond:'Accepté avec réserve',fm_res:'Réserve',fm_rej:'Refusé',fm_need:' Choisissez aussi le type de projet.',fm_word:'⬇️ Télécharger la fiche (Word)',fm_print:'🖨️ Imprimer la fiche',
+  set_h:'⚙️ Fiche et critères de votre université',set_hint:'Adaptez en-tête, titre, critères et notes à votre université.',set_head:'En-tête : université et incubateur (une ligne par titre)',set_title:'Titre de la fiche',set_types:'Types de projet (un par ligne)',set_foot:'Notes en bas de fiche',set_max:'Note maximale',set_opts:'Options (facultatif : note | description)',set_acc:'Acceptation à partir de (%)',set_rev:'« Réserve » à partir de (%)',set_total:'Total des notes maximales : ',set_reset:'Rétablir la fiche d’origine (puis enregistrer)',set_e1:'Complétez le titre, au moins un type et chaque critère (maximum 1 à 100).',set_e2:'Options invalides : au moins deux lignes « note | description », sans dépasser le maximum.'},
+ en:{fm_sup:'Supervising teachers',fm_team:'Project team',fm_teamnote:'State whether students are from UFC or external. Member 1 is the team leader.',fm_addsup:'+ Add supervisor',fm_addteam:'+ Add member',fm_rm:'🗑️ Delete',fm_full:'Full name',fm_spec:'Speciality',fm_fac:'Faculty / institute / university',fm_phone:'Phone',fm_birth:'Date and place of birth',fm_level:'Study level',fm_origin:'Affiliation (UFC / external)',fm_lead:'Team leader',fm_dup:'⚠️ Two supervisors share a speciality: only for scientific necessity.',fm_note:'Remark',fm_total:'Total',fm_type:'Project type',fm_dec:'Decision (given by the platform, editable)',fm_decis:'Decision',fm_auto:'Automatic platform decision',fm_cond_th:'“Accepted with reservation” from (%)',set_e3:'Thresholds: reservation < accepted with reservation ≤ accepted (0 to 100).',ai_given:'Automatic mark: ',ai_none:'Nothing in the file: lowest mark given.',ai_sum:' · marks given automatically: ',fm_acc:'Accepted',fm_cond:'Accepted with reservation',fm_res:'Reservation',fm_rej:'Rejected',fm_need:' Also choose the project type.',fm_word:'⬇️ Download form (Word)',fm_print:'🖨️ Print form',
+  set_h:'⚙️ Your university’s form and criteria',set_hint:'Adapt the header, title, criteria and marks to your university.',set_head:'Header: university and incubator (one line each)',set_title:'Form title',set_types:'Project types (one per line)',set_foot:'Footnotes',set_max:'Maximum mark',set_opts:'Scoring options (optional: mark | description)',set_acc:'Accept from (%)',set_rev:'“Reservation” from (%)',set_total:'Total maximum: ',set_reset:'Restore the original form (then save)',set_e1:'Fill in the title, at least one type and every criterion (maximum 1 to 100).',set_e2:'Invalid options: at least two “mark | description” lines, not above the maximum.'}
+};
+function tri(x){return [x,x,x]}
+function crit(k,q,src,max,opts,ko){
+ var c={k:k,q:q,src:src,max:max,ko:!!ko,opt:!!opts};
+ if(opts){c.p=opts.map(function(o){return o[0]});c.o=opts.map(function(o){return o[1]})}
+ else{c.p=[];c.o=[];for(var i=0;i<=Math.floor(max);i++){c.p.push(i);c.o.push(tri(i+' / '+max))}}
+ return c;
+}
+var PQ_DEF=[
+ crit('spec',['مدى توافق تخصصات أعضاء الفريق مع فكرة المشروع','Adéquation des spécialités de l’équipe avec l’idée','Fit of team specialities with the idea'],'team',5),
+ crit('field',['تحديد المشكلة تم بناء على دراسة ميدانية وبطريقة منهجية','Problème identifié par une étude de terrain méthodique','Problem identified through methodical field study'],'field',5),
+ crit('worth',['المشكلة المطروحة تعتبر مقبولة وتستحق البحث','Le problème est recevable et mérite d’être étudié','The problem is valid and worth researching'],'problem',5),
+ crit('value',['القيم المقترحة للمشروع (من حيث الحداثة، وحجم القيمة التي ستقدمها)','Valeurs proposées (nouveauté et ampleur)','Value proposition (novelty and size)'],'value',5),
+ crit('innov',['الجوانب الابتكارية','Aspects innovants','Innovative aspects'],'innov',5,[[5,['ابتكارات جذرية (تكنولوجيا حديثة وسوق جديد)','Innovation radicale (nouvelle technologie et nouveau marché)','Radical (new technology and new market)']],[4,['تكنولوجيا حديثة موجهة إلى نفس السوق','Nouvelle technologie, même marché','New technology, same market']],[3,['منتج تقليدي موجه إلى سوق جديد','Produit classique, nouveau marché','Traditional product, new market']],[2,['منتج تقليدي موجه إلى سوق تقليدي','Produit classique, marché classique','Traditional product, traditional market']]]),
+ crit('proto',['مدى قدرة فريق المشروع على شرح مكونات النموذج الأولي','Capacité à expliquer les composants du prototype','Ability to explain the prototype components'],'feas',5),
+ crit('market',['مدى معرفة فريق المشروع بفئات السوق المحتمل والمستهدف','Connaissance des segments du marché potentiel et cible','Knowledge of potential and target segments'],'market',5),
+ crit('compet',['مدى معرفة فريق المشروع بخصائص المنافسين في السوق','Connaissance des caractéristiques des concurrents','Knowledge of competitors'],'compet',5)
 ];
+var FORM_DEF={
+ head:['الجمهورية الجزائرية الديمقراطية الشعبية','وزارة التعليم العالي والبحث العلمي','جامعة أم البواقي','حاضنة الأعمال الجامعية'],
+ title:'استمارة تقييم المشاريع (الطلبة)',
+ types:['مؤسسة ناشئة / مشروع مبتكر','براءة اختراع','مؤسسة مصغرة'],
+ foot:'ملاحظة: لا يتم الاستعانة بمؤطرين أو أكثر من نفس التخصص (فقط للضرورة العلمية).\nيجب وضع العلامة والملاحظة (مقبول، مرفوض، مقبول بتحفظ، تحفظ) مع الشرح إن أمكن، وذكر نوع المشروع.'
+};
+['ar','fr','en'].forEach(function(l){Object.assign(I18N[l],FM_T[l])});
+function copy(x){return JSON.parse(JSON.stringify(x))}
+var PQ_C=copy(PQ_DEF),PQ_FORM=copy(FORM_DEF),PQ_TH={acc:70,cond:60,rev:40};
+function critOf(r){return (r&&r.c)||PQ_DEF}
+function thOf(r){var th=(r&&r.th)||{acc:70,cond:60,rev:40};return {acc:th.acc,cond:th.cond==null?th.acc:th.cond,rev:th.rev}}
+function formOf(r){return (r&&r.form)||FORM_DEF}
+function pick(x){return x[li()]||x[0]}
 var PQ=[],PQ_ID=null,PQ_F=['name','owner','email','phone','idea','problem','solution','notes'];
 function li(){return LANG==='ar'?0:LANG==='fr'?1:2}
-function pqScore(a){return Math.round(PQ_C.reduce(function(s,c){return s+c.w*Number(a[c.k])/2},0))}
-function pqVerdict(a){var s=pqScore(a),v=s>=60?'acc':s>=40?'rev':'rej';if(v==='acc'&&Number(a.innov)===0)v='rev';return v}
-function pqAnswers(){var a={};PQ_C.forEach(function(c){a[c.k]=$q('pqc_'+c.k).value});return a}
-function pqCritDraw(a){
- $q('pqCrit').innerHTML=PQ_C.map(function(c){return '<label>'+c.q[li()]+' <span class="n">('+c.w+'%)</span><select id="pqc_'+c.k+'"><option value="">'+t('pq_choose')+'</option>'+c.o.map(function(o,i){return '<option value="'+i+'"'+(String(a&&a[c.k])===String(i)?' selected':'')+'>'+o[li()]+'</option>'}).join('')+'</select></label>'}).join('');
+function maxOf(list){return list.reduce(function(s,c){return s+c.max},0)}
+function ptOf(c,r){var v=r.a[c.k];return v===''||v==null?0:Number(c.p[Number(v)]||0)}
+function pqRaw(r){return critOf(r).reduce(function(s,c){return s+ptOf(c,r)},0)}
+function pqScore(r){return Math.round(pqRaw(r)/maxOf(critOf(r))*100)}
+function scoreText(r){return pqRaw(r)+'/'+maxOf(critOf(r))+' ('+pqScore(r)+'/100)'}
+function pqKo(r){return critOf(r).filter(function(c){return c.ko&&ptOf(c,r)===Math.min.apply(null,c.p)})}
+function pqVerdict(r){var s=pqScore(r),th=thOf(r),v=s>=th.acc?'acc':s>=th.cond?'cond':s>=th.rev?'res':'rej';if((v==='acc'||v==='cond')&&pqKo(r).length)v='res';return v}
+/* the committee may override the automatic verdict with one of the form's decisions */
+function decKey(r){return r.dec||pqVerdict(r)}
+function decTone(r){var k=decKey(r);return k==='acc'||k==='cond'?'ok':k==='rej'?'er':'wr'}
+function decText(r){return t('fm_'+decKey(r))}
+function passes(r){var k=decKey(r);return k==='acc'||k==='cond'}
+function typeName(r){var l=formOf(r).types;return r.type===''||r.type==null?'':l[Number(r.type)]||''}
+
+var SUPF=[['n','fm_full'],['s','fm_spec'],['f','fm_fac'],['p','fm_phone']],TMF=[['n','fm_full'],['b','fm_birth'],['s','fm_spec'],['l','fm_level'],['x','fm_origin']];
+function rowAdd(id,data){
+ var f=id==='fmSup'?SUPF:TMF,d=document.createElement('div');d.className='fm-row';data=data||{};
+ d.innerHTML='<div class="fm-top"><b></b><button type="button" class="mini fm-rm">'+t('fm_rm')+'</button></div><div class="fm-cells">'+f.map(function(x){return '<input data-f="'+x[0]+'" placeholder="'+esc(t(x[1]))+'" aria-label="'+esc(t(x[1]))+'" value="'+esc(data[x[0]]||'')+'">'}).join('')+'</div>';
+ $q(id).appendChild(d);rowNum(id);return d;
 }
-function pqWeak(r){return PQ_C.filter(function(c){return Number(r.a[c.k])<2}).map(function(c){return c.q[li()]+': '+c.o[Number(r.a[c.k])][li()]})}
-function pqText(r){return [t('pq_doc'),INC?INC.name:'',t('pq_name')+': '+r.name,t('pq_owner')+': '+r.owner,t('pq_score')+': '+pqScore(r.a)+'/100',t('pq_'+pqVerdict(r.a))].concat(pqWeak(r).length?[t('pq_weak')+':'].concat(pqWeak(r).map(function(x){return '• '+x})):[]).concat(r.notes?[r.notes]:[]).join('\n')}
+function rowNum(id){Array.prototype.forEach.call($q(id).children,function(d,i){d.querySelector('b').textContent=(i+1)+(id==='fmTeam'&&i===0?' — '+t('fm_lead'):'')})}
+function rowsDraw(id,list){$q(id).innerHTML='';(list&&list.length?list:[{}]).forEach(function(x){rowAdd(id,x)})}
+function rowsRead(id){return Array.prototype.map.call($q(id).children,function(r){var o={};r.querySelectorAll('input').forEach(function(i){o[i.dataset.f]=i.value.trim()});return o})}
+function filled(list){return (list||[]).filter(function(x){return Object.keys(x).some(function(k){return x[k]})})}
+function dupCheck(){var s=rowsRead('fmSup').map(function(x){return x.s.toLowerCase()}).filter(Boolean);$q('fmDup').style.display=s.some(function(x,i){return s.indexOf(x)!==i})?'block':'none'}
+
+function pqAnswers(){var a={};PQ_C.forEach(function(c){var e=$q('pqc_'+c.k);if(e)a[c.k]=e.value});return a}
+function critNotes(){var a={};PQ_C.forEach(function(c){var e=$q('pqn_'+c.k);if(e)a[c.k]=e.value.trim()});return a}
+function liveRec(){return {a:pqAnswers(),c:PQ_C,th:PQ_TH,dec:$q('fmDec').value}}
+function totalDraw(){var r=liveRec(),done=PQ_C.every(function(c){return r.a[c.k]!==''}),e=$q('fmTotal');e.textContent=t('fm_total')+': '+scoreText(r)+(done?' — '+t('fm_decis')+': '+decText(r):'');e.style.color=done?'var(--'+decTone(r)+')':''}
+function optLabel(c,i){return c.opt?c.p[i]+' — '+pick(c.o[i]):'\u2066'+pick(c.o[i])+'\u2069'}
+function pqCritDraw(a,n){
+ a=a||{};n=n||{};
+ $q('pqCrit').innerHTML=PQ_C.map(function(c,j){return '<div class="fm-crit"><label>'+(j+1)+'. '+esc(pick(c.q))+' <span class="n">('+c.max+')</span><select id="pqc_'+c.k+'"><option value="">'+t('pq_choose')+'</option>'+c.o.map(function(o,i){return '<option value="'+i+'"'+(String(a[c.k])===String(i)?' selected':'')+'>'+esc(optLabel(c,i))+'</option>'}).join('')+'</select></label><input id="pqn_'+c.k+'" placeholder="'+esc(t('fm_note'))+'" value="'+esc(n[c.k]||'')+'"></div>'}).join('');
+ if(typeof pqEvidence==='function')pqEvidence();
+ totalDraw();
+}
+function headDraw(){$q('fmHead').innerHTML=PQ_FORM.head.map(esc).join('<br>');$q('fmTitle').textContent=PQ_FORM.title;$q('fmFoot').textContent=PQ_FORM.foot}
+function choiceDraw(type,dec){
+ $q('fmType').innerHTML='<option value="">'+t('pq_choose')+'</option>'+PQ_FORM.types.map(function(x,i){return '<option value="'+i+'"'+(String(type)===String(i)?' selected':'')+'>'+esc(x)+'</option>'}).join('');
+ $q('fmDec').innerHTML='<option value="">'+t('fm_auto')+'</option>'+['acc','cond','res','rej'].map(function(k){return '<option value="'+k+'"'+(dec===k?' selected':'')+'>'+t('fm_'+k)+'</option>'}).join('');
+}
+function formRead(){var o={};PQ_F.forEach(function(k){o[k]=$q('pq_'+k).value.trim()});o.sup=rowsRead('fmSup');o.team=rowsRead('fmTeam');o.a=pqAnswers();o.cn=critNotes();o.type=$q('fmType').value;o.dec=$q('fmDec').value;return o}
+function formExtra(o){o=o||{};rowsDraw('fmSup',o.sup);rowsDraw('fmTeam',o.team);headDraw();choiceDraw(o.type,o.dec);pqCritDraw(o.a,o.cn);dupCheck()}
+
+function optName(c,r){var v=r.a[c.k];return c.opt&&v!==''&&v!=null?pick(c.o[Number(v)]):''}
+function pqWeak(r){return critOf(r).filter(function(c){return ptOf(c,r)<c.max*0.6}).map(function(c){return pick(c.q)+': '+ptOf(c,r)+'/'+c.max+(optName(c,r)?' ('+optName(c,r)+')':'')})}
+function rowLine(x,f,i){return (i+1)+'- '+f.map(function(y){return x[y[0]]}).filter(Boolean).join(' · ')}
+function pqText(r){
+ var f=formOf(r),L=f.head.concat([f.title,'',t('pq_doc'),INC?INC.name:'',t('pq_name')+': '+r.name,t('pq_owner')+': '+r.owner]);
+ if(filled(r.sup).length)L=L.concat(['',t('fm_sup')+':'],filled(r.sup).map(function(x,i){return rowLine(x,SUPF,i)}));
+ if(filled(r.team).length)L=L.concat(['',t('fm_team')+':'],filled(r.team).map(function(x,i){return rowLine(x,TMF,i)}));
+ L=L.concat(['',t('pq_criteria')+':'],critOf(r).map(function(c,i){var n=r.cn&&r.cn[c.k];return (i+1)+'. '+pick(c.q)+': '+ptOf(c,r)+'/'+c.max+(optName(c,r)?' ('+optName(c,r)+')':'')+(n?' — '+n:'')}));
+ L=L.concat(['',t('pq_score')+': '+scoreText(r),typeName(r)?t('fm_type')+': '+typeName(r):'',t('fm_decis')+': '+decText(r)]);
+ if(pqWeak(r).length)L=L.concat(['',t('pq_weak')+':'],pqWeak(r).map(function(x){return '• '+x}));
+ if(r.notes)L=L.concat(['',r.notes]);
+ return L.join('\n').replace(/\n{3,}/g,'\n\n').trim();
+}
+function formDoc(r){
+ var f=formOf(r),dir=LANG==='ar'?'rtl':'ltr',tr=function(a,tag){return '<tr>'+a.map(function(x){return '<'+(tag||'td')+'>'+esc(x==null?'':x)+'</'+(tag||'td')+'>'}).join('')+'</tr>'},table=function(h){return '<table>'+h+'</table>'};
+ var rows=function(list,fl){list=list&&list.length?list:[{}];return table(tr(['#'].concat(fl.map(function(y){return t(y[1])})),'th')+list.map(function(x,i){return tr([i+1].concat(fl.map(function(y){return x[y[0]]||''})))}).join(''))};
+ return '<html dir="'+dir+'"><head><meta charset="utf-8"><title>'+esc(r.name)+'</title><style>body{font-family:Arial,sans-serif;font-size:11pt}table{width:100%;border-collapse:collapse;margin-bottom:10pt}td,th{border:1px solid #000;padding:4pt;vertical-align:top}th{background:#e8eee9}h2,h3,.hd{text-align:center;margin:6pt}p{white-space:pre-line}</style></head><body dir="'+dir+'"><div class="hd">'+f.head.map(esc).join('<br>')+'</div><h2>'+esc(f.title)+'</h2>'+
+ table(tr([t('pq_name'),r.name])+tr([t('pq_owner'),r.owner])+tr([t('f_phone'),r.phone])+tr([t('f_email'),r.email]))+'<h3>'+t('fm_sup')+'</h3>'+rows(r.sup,SUPF)+'<h3>'+t('fm_team')+'</h3>'+rows(r.team,TMF)+
+ table(tr(['#',t('pq_criteria'),t('pq_score'),t('fm_note')],'th')+critOf(r).map(function(c,i){return tr([i+1,pick(c.q),'\u200E'+ptOf(c,r)+' / '+c.max+'\u200E'+(optName(c,r)?' — '+optName(c,r):''),(r.cn&&r.cn[c.k])||''])}).join('')+tr(['',t('fm_total'),'\u200E'+pqRaw(r)+' / '+maxOf(critOf(r)),'']))+
+ table(tr([t('fm_type'),typeName(r)])+tr([t('fm_decis'),decText(r)]))+'<p><b>'+t('c_notes')+':</b> '+esc(r.notes)+'</p><p>'+esc(f.foot)+'</p></body></html>';
+}
+function formPrint(r){var f=document.createElement('iframe');f.style.cssText='position:fixed;width:0;height:0;border:0';document.body.appendChild(f);var d=f.contentWindow.document;d.open();d.write(formDoc(r));d.close();setTimeout(function(){f.contentWindow.focus();f.contentWindow.print();setTimeout(function(){f.remove()},60000)},300)}
 function pqShow(r){
  if(!r){$q('pqResult').innerHTML='';return}
- var v=pqVerdict(r.a),col=v==='acc'?'var(--ok)':v==='rev'?'var(--wr)':'var(--er)',w=pqWeak(r);
- $q('pqResult').innerHTML='<div class="pq-res" style="border-color:'+col+'"><b class="big" style="color:'+col+'">'+t('pq_'+v)+'</b>'+esc(r.name)+' — '+t('pq_score')+': <b>'+pqScore(r.a)+'/100</b>'+(Number(r.a.innov)===0?'<br>'+t('pq_noinn'):'')+(w.length?'<br><b>'+t('pq_weak')+':</b><br>'+w.map(function(x){return '• '+esc(x)}).join('<br>'):'')+
- '<div class="row2" style="margin-top:10px"><button type="button" class="o" data-pq="copy" data-id="'+r.id+'" style="margin:0">'+t('pq_copy')+'</button>'+(v==='acc'?'<button type="button" data-pq="next" data-id="'+r.id+'" style="margin:0">'+t('pq_next')+'</button>':'')+'</div></div>';
+ var col='var(--'+decTone(r)+')',w=pqWeak(r);
+ $q('pqResult').innerHTML='<div class="pq-res" style="border-color:'+col+'"><b class="big" style="color:'+col+'">'+esc(decText(r))+'</b>'+esc(r.name)+' — '+t('pq_score')+': <b>'+scoreText(r)+'</b>'+(typeName(r)?'<br>'+t('fm_type')+': '+esc(typeName(r)):'')+(!r.dec&&pqKo(r).length?'<br>'+t('pq_noinn')+' '+esc(pqKo(r).map(function(c){return pick(c.q)}).join('، ')):'')+(w.length?'<br><b>'+t('pq_weak')+':</b><br>'+w.map(function(x){return '• '+esc(x)}).join('<br>'):'')+
+ '<div class="sd-grid" style="margin-top:10px"><button type="button" data-pq="word" data-id="'+r.id+'">'+t('fm_word')+'</button><button type="button" class="o" data-pq="print" data-id="'+r.id+'">'+t('fm_print')+'</button></div>'+
+ sendHtml(r)+'<div class="row2" style="margin-top:10px">'+(passes(r)?'<button type="button" data-pq="next" data-id="'+r.id+'" style="margin:0">'+t('pq_next')+'</button>':'')+'</div></div>';
+ sendWire(r);
 }
 function pqListDraw(){
- $q('pqList').innerHTML=PQ.length?PQ.slice().sort(function(a,b){return b.at-a.at}).map(function(r){return '<div class="ev-li" style="flex-wrap:wrap"><div><b>'+esc(r.name)+'</b><div class="n" style="margin:0">'+esc(r.owner)+(r.cellName?' · '+esc(r.cellName):'')+' · '+pqScore(r.a)+'/100<br>'+t('pq_'+pqVerdict(r.a))+'</div></div><div><button type="button" class="mini" data-pq="open" data-id="'+r.id+'">'+t('open')+'</button> <button type="button" class="mini" data-pq="del" data-id="'+r.id+'">'+t('delete')+'</button></div></div>'}).join(''):'<p class="n" style="margin:0">'+t('pq_empty')+'</p>';
+ $q('pqList').innerHTML=PQ.length?PQ.slice().sort(function(a,b){return b.at-a.at}).map(function(r){return '<div class="ev-li" style="flex-wrap:wrap"><div><b>'+esc(r.name)+'</b><div class="n" style="margin:0">'+esc(r.owner)+(r.cellName?' · '+esc(r.cellName):'')+' · '+scoreText(r)+'<br>'+esc(decText(r))+'</div></div><div><button type="button" class="mini" data-pq="open" data-id="'+r.id+'">'+t('open')+'</button> <button type="button" class="mini" data-pq="del" data-id="'+r.id+'">'+t('delete')+'</button></div></div>'}).join(''):'<p class="n" style="margin:0">'+t('pq_empty')+'</p>';
 }
-function pqFill(r){PQ_ID=r?r.id:null;PQ_F.forEach(function(k){$q('pq_'+k).value=r?(r[k]||''):''});pqCritDraw(r&&r.a);$q('pqErr').style.display='none';pqShow(r)}
+function pqFill(r){$q('pqRawBox').style.display='none';PQ_ID=r?r.id:null;PQ_EV=null;PQ_DOC=null;if(UP_T)$q('pqFileMsg').textContent=t('up_hint');PQ_F.forEach(function(k){$q('pq_'+k).value=r?(r[k]||''):''});formExtra(r);$q('pqErr').style.display='none';pqShow(r)}
+/* records saved by earlier versions are converted so they keep opening and listing */
+function upgrade(r){
+ if(r.v===3)return r;
+ if(r.v===2){
+  var old=r.c;r.c=old.map(function(x){return crit(x.k,x.q,x.src,x.max,x.opts,false)});
+  r.c.forEach(function(c){var i=c.p.indexOf(Number(r.a[c.k]));r.a[c.k]=i<0?'':String(i)});
+  r.form=copy(FORM_DEF);if(r.head)r.form.head=r.head;r.type=String(['startup','patent','micro'].indexOf(r.type));r.th={acc:70,cond:60,rev:40};
+ }else{
+  r.c=critOf(r).map(function(x){return x.p?x:{k:x.k,q:x.q,max:x.w,p:[0,x.w/2,x.w],o:x.o,opt:true,ko:x.ko}});
+ }
+ r.v=3;return r;
+}
 async function pqLoad(){
  if(!ME||ME.role==='member')return;
+ await pqCfgLoad();
  var l=ME.role==='cell'?await Store.list('pre_'+ME.incId,'cellId',ME.cellKey):await Store.list('pre_'+ME.incId);
- PQ=l.map(function(o){delete o._id;return o});pqListDraw();
+ PQ=l.map(function(o){delete o._id;return upgrade(o)});pqListDraw();
 }
-function pqRedraw(){var a=$q('pqc_problem')?pqAnswers():null;pqCritDraw(a);pqListDraw();pqShow(PQ.find(function(x){return x.id===PQ_ID}))}
-function setStage(s){$q('appShell').dataset.stage=s;if(s==='pre')pqLoad().catch(function(){toast(t('e_store'))})}
+function pqRedraw(){var o=$q('fmType').options.length?formRead():null;formExtra(o);pqListDraw();pqShow(PQ.find(function(x){return x.id===PQ_ID}))}
+function setStage(s){if(s==='set'&&!(ME&&ME.role==='director'))return;$q('appShell').dataset.stage=s;if(s==='set')paneMark('crit');if(s==='pre')pqLoad().catch(function(){toast(t('e_store'))});if(s==='set')pqCfgLoad().then(setDraw).catch(function(){toast(t('e_store'))})}
+$q('fmSup').addEventListener('input',dupCheck);
+['fmSup','fmTeam'].forEach(function(id){$q(id).addEventListener('click',function(e){var b=e.target.closest('.fm-rm');if(!b)return;b.closest('.fm-row').remove();rowNum(id);dupCheck()})});
+$q('fmAddSup').onclick=function(){rowAdd('fmSup').querySelector('input').focus()};
+$q('fmAddTeam').onclick=function(){rowAdd('fmTeam').querySelector('input').focus()};
+$q('pqCrit').addEventListener('change',totalDraw);
+$q('fmDec').addEventListener('change',totalDraw);
 $q('pqGo').onclick=async function(){
- var o={};PQ_F.forEach(function(k){o[k]=$q('pq_'+k).value.trim()});o.a=pqAnswers();
- var bad=!o.name||!o.owner||!o.idea||!o.problem||!o.solution||PQ_C.some(function(c){return o.a[c.k]===''});
- $q('pqErr').textContent=bad?t('pq_need'):'';$q('pqErr').style.display=bad?'block':'none';if(bad)return;
+ var o=formRead();
+ var bad=!o.name||!o.owner||!o.idea||!o.problem||!o.solution||!o.type||PQ_C.some(function(c){return o.a[c.k]===''});
+ $q('pqErr').textContent=bad?t('pq_need')+t('fm_need'):'';$q('pqErr').style.display=bad?'block':'none';if(bad)return;
  var old=PQ.find(function(x){return x.id===PQ_ID});
- o.id=old?old.id:'q'+rnd(12);o.cellId=old?old.cellId:ME.cellKey;o.cellName=old?old.cellName:ME.cellName;o.by=ME.name;o.at=Date.now();
+ o.v=3;o.form=copy(PQ_FORM);o.c=copy(PQ_C);o.th={acc:PQ_TH.acc,rev:PQ_TH.rev};o.id=old?old.id:'q'+rnd(12);o.cellId=old?old.cellId:ME.cellKey;o.cellName=old?old.cellName:ME.cellName;o.by=ME.name;o.at=Date.now();
  var b=this;b.disabled=true;
- try{await Store.write('pre_'+ME.incId+'/'+o.id,o);if(old)PQ[PQ.indexOf(old)]=o;else PQ.push(o);PQ_ID=o.id;pqShow(o);pqListDraw();$q('pqResult').scrollIntoView({behavior:'smooth',block:'center'})}catch(e){toast(t('e_store'))}finally{b.disabled=false}
+ try{await Store.write('pre_'+ME.incId+'/'+o.id,o);if(old)PQ[PQ.indexOf(old)]=o;else PQ.push(o);PQ_ID=o.id;if(PQ_DOC)PQ_DOC.id=o.id;pqShow(o);pqListDraw();$q('pqResult').scrollIntoView({behavior:'smooth',block:'center'})}catch(e){toast(t('e_store'))}finally{b.disabled=false}
 };
 $q('pqNew').onclick=function(){pqFill(null)};
 $q('preView').addEventListener('click',async function(e){
  var b=e.target.closest('[data-pq]');if(!b)return;var r=PQ.find(function(x){return x.id===b.dataset.id});if(!r)return;var k=b.dataset.pq;
- if(k==='copy')cpy2(pqText(r),function(){toast(t('copied_ok'))},function(){});
- else if(k==='open'){pqFill(r);$q('pqResult').scrollIntoView({behavior:'smooth',block:'center'})}
+ if(k==='ldsave'){r.letter=$q('sd_text').value;pqStore(r).then(function(){toast(t('sd_saved'))})}
+ else if(k==='regen'){delete r.letter;pqShow(r);pqStore(r)}
+ else if(k==='copy')cpy2($q('sd_text').value,function(){toast(t('copied_ok'))},function(){});
+ else if(k==='word')dlFile('evaluation-'+r.name.replace(/[^\p{L}\p{N}]+/gu,'-').slice(0,40)+'.doc',new Blob(['\ufeff'+formDoc(r)],{type:'application/msword'}));
+ else if(k==='print')formPrint(r);
+ else if(k==='open'){setPane('eval');pqFill(r);$q('pqResult').scrollIntoView({behavior:'smooth',block:'center'})}
  else if(k==='del'){
   if(!b.dataset.c){b.dataset.c=1;b.textContent=t('confirm_delete');setTimeout(function(){b.dataset.c='';b.textContent=t('delete')},3000);return}
   try{await Store.del('pre_'+ME.incId+'/'+r.id);PQ.splice(PQ.indexOf(r),1);if(PQ_ID===r.id)pqFill(null);pqListDraw()}catch(er){toast(t('e_store'))}}
  else if(k==='next'){
   W=null;LR=null;CID=null;fname='';$('f').value='';$('fs').textContent=t('no_file');$('res').style.display='none';
   $('mp').value=r.name;$('mn').value=r.owner;$('me').value=r.email||'';$('mph').value=r.phone||'';$('pb').value=$('pb').tagName==='SELECT'?$('pb').value:r.problem;
-  setStage('label');document.querySelector('.tabs button[data-t="a"]').click();$q('appShell').scrollIntoView({behavior:'smooth'})}
+  setStage('label');document.querySelector('.tabs button[data-t="a"]').click();
+  if(PQ_DOC&&PQ_DOC.id===r.id){$('mt').value=PQ_DOC.text;$('mx').click()}$q('appShell').scrollIntoView({behavior:'smooth'})}
 });
-document.querySelectorAll('[data-stage-go]').forEach(function(b){b.onclick=function(){setStage(b.dataset.stageGo)}});
+
+/* ---------- fill the preliminary form from an uploaded file ---------- */
+var UP_T={
+ ar:{up_h:'📤 رفع ملف المشروع',up_btn:'📎 اختر ملف Word أو PowerPoint أو PDF',up_hint:'تُملأ كل خانة من العنوان المطابق لها في الملف (مثل: اسم المشروع، صاحب المشروع، المشكلة، الحل المقترح، وصف الفكرة)، وتبقى فارغة إن لم يوجد العنوان. محتوى «فكرة المشروع» يملأ وصف الفكرة، ويملأ الحل المقترح أيضاً إذا لم يوجد له عنوان خاص. الصيغ: docx، pptx، pdf، odt، odp، txt، xlsx.',doc_old:'صيغة doc / ppt القديمة غير مدعومة. افتح الملف واحفظه بصيغة docx أو pptx أو PDF.',doc_type:'صيغة غير مدعومة. حوّل الملف إلى PDF أو docx أو pptx.',doc_empty:'لم أجد نصاً في الملف. إذا كان صوراً أو PDF ممسوحاً ضوئياً فلا يمكن قراءته.',up_done:'✅ قُرئ الملف. خانات مملوءة: ',up_sugg:' · معايير مقترحة: ',up_check:'. راجع كل القيم، وأكمل الخانات المؤطرة بالبرتقالي، ثم اضغط «دراسة الفكرة».',up_ev:'دليل من الملف: ',up_none:'لا يوجد عنوان أو دليل لهذا المعيار في الملف، قيّمه يدوياً.'},
+ fr:{up_h:'📤 Importer le dossier du projet',up_btn:'📎 Choisir un fichier Word, PowerPoint ou PDF',up_hint:'Chaque champ est rempli depuis le titre correspondant du fichier, sinon il reste vide. Formats : docx, pptx, pdf, odt, odp, txt, xlsx.',doc_old:'Les anciens formats doc / ppt ne sont pas pris en charge. Enregistrez en docx, pptx ou PDF.',doc_type:'Format non pris en charge. Convertissez en PDF, docx ou pptx.',doc_empty:'Aucun texte trouvé. Les images et PDF scannés ne sont pas lisibles.',up_done:'✅ Fichier lu. Champs remplis : ',up_sugg:' · critères proposés : ',up_check:'. Vérifiez, complétez les champs en orange puis lancez l’étude.',up_ev:'Extrait : ',up_none:'Aucun indice trouvé, à noter manuellement.'},
+ en:{up_h:'📤 Upload the project file',up_btn:'📎 Choose a Word, PowerPoint or PDF file',up_hint:'Each field is filled from its matching title in the file, otherwise it stays empty. Formats: docx, pptx, pdf, odt, odp, txt, xlsx.',doc_old:'Old doc / ppt formats are not supported. Save as docx, pptx or PDF.',doc_type:'Unsupported format. Convert to PDF, docx or pptx.',doc_empty:'No text found. Images and scanned PDFs cannot be read.',up_done:'✅ File read. Fields filled: ',up_sugg:' · criteria suggested: ',up_check:'. Review everything, complete the orange fields, then assess.',up_ev:'From the file: ',up_none:'No evidence found; rate manually.'}
+};
+UP_T.ar.up_raw='🔍 عرض النص المقروء من الملف';UP_T.fr.up_raw='🔍 Voir le texte lu dans le fichier';UP_T.en.up_raw='🔍 Show the text read from the file';
+['ar','fr','en'].forEach(function(l){Object.assign(I18N[l],UP_T[l])});
+var HEADS={
+ name:'اسم المشروع|عنوان المشروع|تسمية المشروع|nom du projet|intitul[ée] du projet|titre du projet|project name|project title',
+ owner:'أعدت بواسطة|اعدت من طرف|من اعداد الطالبتين|اعداد الطالبتين|من طرف الطالبتين|صاحب المشروع|صاحبة المشروع|أصحاب المشروع|حامل المشروع|حاملة المشروع|حامل الفكرة|صاحب الفكرة|من إعداد الطالبة|من إعداد الطالب|من إعداد الطلبة|من إعداد|إعداد الطالبة|إعداد الطالب|إعداد الطلبة|porteur du projet|porteuse du projet|porteur de projet|project owner|founder|prepared by',
+ email:'البريد الإلكتروني|البريد|الإيميل|adresse e-?mail|e-?mail|courriel',
+ phone:'رقم الهاتف|الهاتف|num[ée]ro de t[ée]l[ée]phone|t[ée]l[ée]phone|t[ée]l|phone number|phone',
+ idea:'فكرة المشروع المقترحة|فكرة المشروع المبتكرة|الفكرة المقترحة|فكرة العمل|فكرتنا|شرح الفكرة|شرح فكرة المشروع|شرح المشروع|وصف فكرة المشروع|محتوى فكرة المشروع|ماذا يوجد في فكرة المشروع|تقديم فكرة المشروع|تقديم المشروع|عرض فكرة المشروع|عرض المشروع|نبذة عن المشروع|نبذة عن الفكرة|ملخص الفكرة|ملخص فكرة المشروع|ما هي فكرة المشروع|ماهية المشروع|ما هو المشروع|id[ée]e du projet|pr[ée]sentation de l.id[ée]e|project idea|project overview|وصف الفكرة المبتكرة|وصف الفكرة|فكرة المشروع|وصف المشروع|التعريف بالمشروع|ملخص المشروع|الملخص التنفيذي|الفكرة المبتكرة|الفكرة|description de l.id[ée]e|description du projet|pr[ée]sentation du projet|r[ée]sum[ée] ex[ée]cutif|r[ée]sum[ée] du projet|l.id[ée]e du projet|l.id[ée]e|idea description|project description|executive summary|the idea',
+ problem:'المشكلة المطروحة|المشكلة المراد حلها|المشكلة|الإشكالية المطروحة|الإشكالية|إشكالية المشروع|la probl[ée]matique|probl[ée]matique|le probl[èe]me|probl[èe]me|problem statement|the problem|problem',
+ solution:'حلول المشروع|حل المشروع|الحل التقني المقترح|الحلول|حلنا|notre solution|our solution|الحل المقترح|الحلول المقترحة|الحل المبتكر|الحل|la solution propos[ée]e|solution propos[ée]e|la solution|solution|proposed solution',
+ innov:'الجانب الابتكاري|الجوانب الابتكارية|درجة الابتكار|الابتكار|عنصر الابتكار|aspects? innovants?|caract[èe]re innovant|degr[ée] d.innovation|innovation',
+ feas:'متطلبات انجاز النموذج الاولي|متطلبات الانجاز|قابلية الإنجاز|قابلية التنفيذ|الجدوى التقنية|دراسة الجدوى|faisabilit[ée] technique|faisabilit[ée]|feasibility',
+ market:'(?:ا)?لاسواق المستهدفة(?:\\s+ل[^:：]{0,40})?|الاسواق المستهدفة|السوق المستهدف|السوق والفئة المستهدفة|دراسة السوق|الفئة المستهدفة|السوق|march[ée] cible|[ée]tude de march[ée]|client[èe]le cible|march[ée]|target market|market study|market',
+ value:'القيمة المضافة والأثر|القيمة المضافة|القيمة المقترحة|الأثر|valeur ajout[ée]e|proposition de valeur|impact|added value|value proposition',
+ scale:'تطلعات المشروع وافاق النمو|تطلعات المشروع|افاق النمو|افاق المشروع|قابلية التوسع|إمكانية التوسع|التوسع|potentiel de croissance|scalabilit[ée]|scalability|growth potential',
+ team:'فريق العمل|فريق المشروع|الفريق|l.[ée]quipe|[ée]quipe du projet|[ée]quipe|our team|team',
+ sup:'الاساتذة المؤطرين|تحت اشراف|المشرفين|المشرفون|المشرف|مشرف|المؤطرين|المؤطر|encadr[ée] par|encadreurs?|supervisors?|supervised by',
+ compet:'دراسة المنافسين|المنافسين|المنافسون|المنافسة|concurrence|concurrents|competitors',
+ other:'شكرا[^:：]{0,40}|المدى لا يوجد|الأهداف|أهداف المشروع|التمويل|الخطة المالية|الخطة|المراجع|الخاتمة|المقدمة|الفهرس|الملاحق|objectifs|financement|plan financier|conclusion|introduction|r[ée]f[ée]rences|annexes|sommaire|objectives|funding|references'
+};
+function ar(x){return x.replace(/[أإآ]/g,'ا').replace(/[\u064B-\u065F]/g,function(){return ''})}
+var HEAD_RE=Object.keys(HEADS).map(function(k){return [k,new RegExp('^(?:'+ar(HEADS[k])+')(?:\\s+(?:للمشروع|المبتكرة|المبتكر|du projet))?\\s*(?:\\([^)]*\\)\\s*)?(?:[?؟]\\s*(?:[:：]\\s*)?(?=$)|[?؟]?\\s*)(?:[:：]|\\s[-–—]|[-–—]\\s|$)','i')]});
+window.headOf=headOf;
+function headOf(line){
+ var l=ar(line),p=/^(?:[\s\-–•*·▪●■#]+|\d+(?:[.\-)]\d+)*\s*[.\-)]?\s*|[IVX]+\s*[.\-)]\s*|(?:اولا|ثانيا|ثالثا|رابعا|خامسا|سادسا)\s*[:\-.]?\s*)+/.exec(l),n=p?p[0].length:0;
+ l=l.slice(n);
+ for(var i=0;i<HEAD_RE.length;i++){var m=HEAD_RE[i][1].exec(l);if(m)return {k:HEAD_RE[i][0],rest:line.replace(/[\u064B-\u065F]/g,'').slice(n+m[0].length).trim()}}
+ return null;
+}
+var ONE={name:1,owner:1,email:1,phone:1};
+/* each field is filled only from the content under its own title */
+function isNum(l){return /^[\s\d٠-٩۰-۹.\-–—_()\[\]\/|:•]{1,8}$/.test(l)}
+function sections(paras){
+ var found={},o={},cur=null,buf=[];
+ function close(){if(cur){var v=buf.join('\n').trim();if(v)(found[cur]=found[cur]||[]).push(v)}cur=null;buf=[]}
+ paras.forEach(function(line){
+  if(line==='\u0001'){if(buf.length)close();return}
+  /* section numbers such as 01, 02, 3. are never field content */
+  if(!line||isNum(line)||/^(\S)\1{1,5}$/.test(line))return;
+  var h=headOf(line);
+  if(h){close();if(h.k!=='other'){cur=h.k;if(h.rest&&!isNum(h.rest)){buf=[h.rest];if(ONE[cur])close()}}return}
+  if(/[:：]$/.test(line)&&line.length<50&&buf.length){close();return}
+  if(cur){buf.push(line);if(ONE[cur]||buf.join('\n').length>2000)close()}
+ });
+ close();
+ /* a title can appear twice (table of contents, then the real section): keep the fullest content */
+ Object.keys(found).forEach(function(k){o[k]=(ONE[k]?found[k][0]:found[k].reduce(function(x,y){return y.length>x.length?y:x})).slice(0,2000).trim()});
+ return o;
+}
+function extractFields(paras){
+ var o=sections(paras),m;
+ /* a project-idea title feeds both the idea description and the proposed solution */
+ if(o.idea&&!o.solution)o.solution=o.idea;
+ if(o.email){m=o.email.match(/[\w.+-]+@[\w-]+\.[\w.-]*\w/);if(m)o.email=m[0];else delete o.email}
+ var ph=/(?:\+213[\s.-]?|\b0)[5-7](?:[\s.-]?\d){8}\b/;
+ if(o.phone){m=dg(o.phone).match(ph);if(m)o.phone=m[0];else delete o.phone}
+ if(!o.phone){m=dg(paras.join('\n')).match(/(?:الهاتف|t[ée]l[ée]phone|phone)\s*[:：]\s*((?:\+213[\s.-]?|0)[5-7](?:[\s.-]?\d){8})/i);if(m)o.phone=m[1]}
+ if(o.name&&o.name.length>150)delete o.name;
+ if(o.owner&&o.owner.length>150)delete o.owner;
+ return o;
+}
+/* keyword evidence inside the criterion's own section: [level, pattern] */
+var SIG={
+ problem:[[2,/\d+\s*%|يعاني|تعاني|خسائر|souffr|pertes|suffer|loss/i],[1,/./]],
+ innov:[[2,/براءة اختراع|brevet|patent|الأول من نوعه|غير مسبوق|première fois|first of its kind|ذكاء اصطناعي|intelligence artificielle|artificial intelligence|جديد|nouveau|nouvelle|\bnew\b/i],[1,/تحسين|تطوير|am[ée]lior|improv/i]],
+ feas:[[2,/نموذج أولي|النموذج الأولي|prototype|\bMVP\b|تم إنجاز|تم تطوير/i],[1,/مراحل|خطة|الموارد|التقنيات|planning|roadmap|ressources|technolog/i]],
+ market:[[2,/\b(?:TAM|SAM|SOM)\b|استبيان|مقابلات|مقابلة|questionnaire|enqu[êe]te|interviews?|survey/i],[1,/./]],
+ value:[[2,/مناصب شغل|فرص عمل|التكاليف|التنمية المستدامة|emplois|co[ûu]ts|d[ée]veloppement durable|jobs|costs?|sustainab/i],[1,/./]],
+ scale:[[2,/دولي|عالمي|التصدير|international|mondial|export|global/i],[1,/وطني|الولايات|national/i],[0,/محلي|البلدية|local/i]],
+ team:[[2,/متعدد|متكامل|pluridisciplinaire|multidisciplinary|compl[èe]te/i],[1,/./]],
+ field:[[2,/استبيان|مقابلات|مقابلة|دراسة ميدانية|questionnaire|enqu[êe]te|interviews?|survey|field study/i],[1,/\d+\s*%/]],
+ compet:[[2,/ميزة تنافسية|مقارنة|avantage concurrentiel|comparaison|competitive advantage|comparison/i],[1,/./]]
+};
+function suggest(paras){
+ var sec=sections(paras),o={};
+ Object.keys(SIG).forEach(function(k){
+  var text=sec[k==='field'?'problem':k];if(!text||/^\s*(?:لا يوجد|لا توجد|بدون|aucun|pas de|none|no\s)/i.test(text))return;
+  for(var i=0;i<SIG[k].length;i++)if(SIG[k][i][1].test(text)){o[k]={v:SIG[k][i][0],ev:text.slice(0,160)+(text.length>160?'…':'')};break}
+ });
+ return o;
+}
+var PQ_DOC=null,PQ_EV=null;
+/* automatic marking from the uploaded file: every criterion gets a mark that the committee can change */
+var AI={
+ spec:{from:['team','owner','sup'],any:/تخصص|ماستر|ليسانس|دكتوراه|مهندس|sp[ée]cialit|master|licence|ing[ée]nieur/i,strong:/تخصص|sp[ée]cialit|speciali/i},
+ field:{from:['problem'],any:/دراسة ميدانية|استبيان|مقابلات|questionnaire|enqu[êe]te|survey|field study/i,strong:/دراسة ميدانية|استبيان|مقابلات|مقابلة|questionnaire|enqu[êe]te|interviews?|survey|field study/i},
+ problem:{from:['problem'],any:/مشكل|إشكالي|يعاني|تعاني|probl[èe]m/i,strong:/\d+\s*%|يعاني|تعاني|خسائر|صعوب|souffr|pertes|difficult|suffer|loss/i},
+ value:{from:['value','solution','idea'],any:/القيمة|يوفر|توفير|يساهم|valeur|permet|value|saves?/i,strong:/توفير|يوفر|سرعة|دقة|التكاليف|مناصب شغل|[ée]conomi|gain|rapid|pr[ée]cis|saves?|faster|accura/i},
+ feas:{from:['feas'],any:/النموذج الأولي|نموذج أولي|المكونات|متطلبات|prototype|composants|\bMVP\b|components?/i,strong:/النموذج الأولي|نموذج أولي|المكونات|prototype|composants|\bMVP\b|Raspberry|Arduino|capteur|حساس|components?/i},
+ market:{from:['market'],any:/السوق|الزبائن|العملاء|الفئة المستهدفة|march[ée]|clients|market|customers/i,strong:/\b(?:TAM|SAM|SOM)\b|استبيان|الفئة المستهدفة|المؤسسات|segment|cible|target|customers/i},
+ compet:{from:['compet'],any:/منافس|concurren|competitor/i,strong:/ميزة تنافسية|مقارنة|أسعار|avantage concurrentiel|comparaison|advantage|comparison|prix/i}
+};
+var NONE_RE=/^\s*(?:لا يوجد|لا توجد|بدون|aucun|pas de|none|no\s)/i;
+function nearest(c,ratio){var want=c.max*ratio,best=0;c.p.forEach(function(p,i){if(Math.abs(p-want)<Math.abs(c.p[best]-want))best=i});return String(best)}
+function excerpt(x){x=String(x).replace(/\s+/g,' ').trim();return x.slice(0,160)+(x.length>160?'…':'')}
+function around(text,re){var m=re.exec(text);return m?excerpt(text.slice(Math.max(0,m.index-60),m.index+110)):''}
+function autoMark(c,sec,full){
+ var src=c.src==='problem'?'problem':c.src;
+ if(src==='innov'){
+  var base=[sec.innov,sec.idea,sec.solution].filter(Boolean).join('\n')||full;
+  if(!base.trim())return {ratio:0,ev:''};
+  var tech=/ذكاء اصطناعي|ذكاء الاصطناعي|التعرف على الوجه|انترنت الأشياء|إنترنت الأشياء|تقنيات? حديثة|تكنولوجيا حديثة|RFID|IoT|blockchain|intelligence artificielle|artificial intelligence|reconnaissance faciale|machine learning|technologie (?:nouvelle|moderne)/i,
+      fresh=/سوق جديد|الأول من نوعه|غير مسبوق|nouveau march[ée]|premi[èe]re fois|new market|first of its kind/i,hasT=tech.test(base),hasM=fresh.test(base);
+  return {ratio:hasT&&hasM?1:hasT?0.8:hasM?0.6:0.4,ev:around(base,hasT?tech:hasM?fresh:/\S/)};
+ }
+ var rule=AI[src==='field'?'field':src==='team'?'spec':src];
+ if(!rule){ /* criteria added by the university: look for the words of the criterion itself */
+  var words=c.q.join(' ').split(/[^\p{L}]+/u).filter(function(w){return w.length>3}).map(function(w){return w.replace(/^(?:وال|ال)/,'')}),low=full.toLowerCase(),hit=words.filter(function(w){return low.indexOf(w.toLowerCase())>=0});
+  return {ratio:hit.length?Math.min(0.8,0.4+0.1*hit.length):0,ev:hit.length?around(full,new RegExp(hit[0],'i')):''};
+ }
+ var own=rule.from.map(function(k){return sec[k]}).filter(function(v){return v&&!NONE_RE.test(v)}),text=own.join('\n');
+ if(src==='field'){
+  if(rule.strong.test(full))return {ratio:0.8,ev:around(full,rule.strong)};
+  return text?{ratio:/\d+\s*%/.test(text)?0.6:0.4,ev:excerpt(text)}:{ratio:0,ev:''};
+ }
+ if(text){var r=0.6+(rule.strong.test(text)?0.2:0)+(text.length>=250?0.2:0)-(text.length<40?0.2:0);return {ratio:Math.min(1,r),ev:excerpt(text)}}
+ if(rule.any.test(full))return {ratio:0.4,ev:around(full,rule.any)};
+ return {ratio:0,ev:''};
+}
+function autoType(full){
+ var l=PQ_FORM.types,i=-1;
+ function find(re){return l.findIndex(function(x){return re.test(x)})}
+ if(/(?:طلب|تسجيل|إيداع)\s+براءة|d[ée]p[ôo]t d[eu] brevet|patent application/i.test(full))i=find(/براءة|brevet|patent/i);
+ else if(/مؤسسة مصغرة|micro[- ]?entreprise|micro[- ]?enterprise/i.test(full))i=find(/مصغرة|micro/i);
+ return String(i<0?0:i);
+}
+function pqEvidence(){
+ PQ_C.forEach(function(c){var sel=$q('pqc_'+c.k),lab=sel&&sel.parentNode;if(!PQ_EV||!sel||!PQ_EV[c.k])return;
+  var e=PQ_EV[c.k],n=document.createElement('span');n.className='pq-ev';n.textContent=t('ai_given')+e.mark+' — '+(e.ev?t('up_ev')+'«'+e.ev+'»':t('ai_none'));lab.appendChild(n);
+ });
+}
+function people(x){return String(x||'').split(/[،,;\n]|\s+و\s*(?=[دأ]\s?\.)/).map(function(v){return v.replace(/^[\s\d.\-)]+/,'').trim()}).filter(function(v){return /\p{L}{2,}/u.test(v)&&!/\d{2,}/.test(v)&&v.length<=60})}
+$q('pqFile').onchange=async function(e){
+ var f=e.target.files[0];if(!f)return;var msg=$q('pqFileMsg');msg.textContent=t('file_reading');
+ try{
+  var d=await readDoc(f),x=extractFields(d.paras),sec=sections(d.paras),a={},ev={},full=d.paras.filter(function(p){return p&&p!=='\u0001'}).join('\n');
+  if(!full.trim())throw new Error(t('up_none'));
+  pqFill(null);
+  PQ_C.forEach(function(c){var m=autoMark(c,sec,full);a[c.k]=nearest(c,m.ratio);ev[c.k]={ev:m.ev,mark:c.p[Number(a[c.k])]+'/'+c.max}});
+  PQ_EV=ev;choiceDraw(autoType(full),'');
+  pqCritDraw(a);
+  var team=people(sec.owner);if(!team.length)team=people(sec.team).slice(0,10);
+  if(team.length)rowsDraw('fmTeam',team.map(function(v){return {n:v}}));
+  var sups=people(sec.sup);if(sups.length){rowsDraw('fmSup',sups.map(function(v){return {n:v}}));dupCheck()}
+  $q('pqRaw').value=d.paras.filter(function(p){return p&&p!=='\u0001'}).join('\n');$q('pqRawBox').style.display='';
+  var n=0;PQ_F.forEach(function(k){if(x[k]){$q('pq_'+k).value=x[k];n++}});
+  PQ_DOC={id:null,name:x.name||'',text:d.paras.filter(function(p){return p!=='\u0001'}).join('\n')};
+  var lr=liveRec();msg.textContent=t('up_done')+n+t('ai_sum')+PQ_C.length+' / '+PQ_C.length+' · '+t('fm_total')+': '+scoreText(lr)+' · '+t('fm_decis')+': '+decText(lr);
+ }catch(er){msg.textContent='⚠️ '+er.message}
+};
+
+/* ---------- settings: preliminary criteria per incubator ---------- */
+var SET_T={
+ ar:{set_btn:'⚙️ إعدادات معايير التقييم',set_h:'⚙️ معايير التقييم الأولي لحاضنتك',set_hint:'عدّل المعايير وأوزانها ومستوياتها. مجموع الأوزان يجب أن يساوي 100. التعديل لا يغيّر الأفكار المحفوظة إلا عند إعادة دراستها.',set_add:'+ إضافة معيار',set_name:'اسم المعيار',set_w:'الوزن %',set_l0:'المستوى الضعيف',set_l1:'المستوى المتوسط',set_l2:'المستوى الجيد',set_ko:'معيار إقصائي: أدنى درجة تمنع القبول',set_del:'🗑️ حذف المعيار',set_total:'مجموع الأوزان: ',set_acc:'القبول ابتداءً من',set_rev:'«يحتاج تحسين» ابتداءً من',set_save:'💾 حفظ الإعدادات',set_reset:'استرجاع المعايير الافتراضية (ثم احفظ)',set_saved:'✅ حُفظت معايير الحاضنة',set_e1:'أكمل اسم كل معيار ومستوياته الثلاثة.',set_e2:'كل وزن يجب أن يكون أكبر من 0، ومجموع الأوزان 100.',set_e3:'عتبة «يحتاج تحسين» يجب أن تكون أقل من عتبة القبول، وكلاهما بين 0 و 100.',set_label_hint:'معايير تقييم اللابل (النسب المالية وعتبات القبول) تُعدَّل من تبويب «المعايير».',set_label_btn:'فتح معايير تقييم اللابل'},
+ fr:{set_btn:'⚙️ Paramètres des critères',set_h:'⚙️ Critères préliminaires de votre incubateur',set_hint:'Modifiez critères, poids et niveaux. Le total doit être 100. Les idées enregistrées ne changent qu’après une nouvelle étude.',set_add:'+ Ajouter un critère',set_name:'Nom du critère',set_w:'Poids %',set_l0:'Niveau faible',set_l1:'Niveau moyen',set_l2:'Niveau bon',set_ko:'Éliminatoire : le niveau faible empêche l’acceptation',set_del:'🗑️ Supprimer',set_total:'Total des poids : ',set_acc:'Acceptation à partir de',set_rev:'« À améliorer » à partir de',set_save:'💾 Enregistrer',set_reset:'Rétablir les critères par défaut (puis enregistrer)',set_saved:'✅ Critères enregistrés',set_e1:'Complétez le nom et les trois niveaux de chaque critère.',set_e2:'Chaque poids doit être supérieur à 0 et le total égal à 100.',set_e3:'Le seuil d’amélioration doit être inférieur au seuil d’acceptation (0 à 100).',set_label_hint:'Les critères du label se modifient dans l’onglet « Critères ».',set_label_btn:'Ouvrir les critères du label'},
+ en:{set_btn:'⚙️ Evaluation criteria settings',set_h:'⚙️ Your incubator’s preliminary criteria',set_hint:'Edit criteria, weights and levels. Weights must total 100. Saved ideas change only when assessed again.',set_add:'+ Add criterion',set_name:'Criterion name',set_w:'Weight %',set_l0:'Low level',set_l1:'Medium level',set_l2:'High level',set_ko:'Eliminatory: lowest level blocks acceptance',set_del:'🗑️ Delete',set_total:'Total weight: ',set_acc:'Accept from',set_rev:'“Needs work” from',set_save:'💾 Save settings',set_reset:'Restore defaults (then save)',set_saved:'✅ Criteria saved',set_e1:'Fill in every criterion name and its three levels.',set_e2:'Each weight must be above 0 and total 100.',set_e3:'The “needs work” threshold must be below the accept threshold (0 to 100).',set_label_hint:'Label criteria are edited in the “Criteria” tab.',set_label_btn:'Open label criteria'}
+};
+['ar','fr','en'].forEach(function(l){Object.assign(I18N[l],SET_T[l])});
+['ar','fr','en'].forEach(function(l){Object.assign(I18N[l],FM_T[l])});
+async function pqCfgLoad(){
+ var d=await Store.read('pqcfg_'+ME.incId+'/uni'),o=$q('fmType').options.length?formRead():null;
+ PQ_C=copy(d&&d.c&&d.c.length?d.c:PQ_DEF);PQ_FORM=copy((d&&d.form)||FORM_DEF);PQ_TH=thOf(d);
+ if(o){headDraw();choiceDraw(o.type,o.dec);pqCritDraw(o.a,o.cn)}else formExtra(null);
+}
+function optText(c){return c.opt?c.p.map(function(p,i){return p+' | '+pick(c.o[i])}).join('\n'):''}
+function setItem(c){
+ var d=document.createElement('div');d.className='set-item';c=d._c=c||crit('x'+rnd(8),['','',''],undefined,5);
+ d.innerHTML='<div class="set-row"><label>'+t('set_name')+'<input class="s-q" value="'+esc(pick(c.q))+'"></label><label>'+t('set_max')+'<input class="s-w" type="number" min="1" max="100" value="'+c.max+'"></label></div><label>'+t('set_opts')+'<textarea class="s-o" rows="'+(c.opt?5:1)+'">'+esc(optText(c))+'</textarea></label><label class="set-ko"><input type="checkbox" class="s-ko"'+(c.ko?' checked':'')+'> '+t('set_ko')+'</label><button type="button" class="mini s-del" style="margin-top:8px">'+t('set_del')+'</button>';
+ $q('setList').appendChild(d);return d;
+}
+function setRead(){
+ return Array.prototype.map.call($q('setList').children,function(d){
+  var c=d._c,q=d.querySelector('.s-q').value.trim(),txt=d.querySelector('.s-o').value.trim(),max=Number(d.querySelector('.s-w').value),ko=d.querySelector('.s-ko').checked,bad=false,opts=null,n;
+  q=q===pick(c.q)?c.q:tri(q);
+  if(txt){
+   if(txt===optText(c).trim())opts=c.p.map(function(p,i){return [p,c.o[i]]});
+   else opts=txt.split('\n').filter(function(x){return x.trim()}).map(function(line){var m=line.split('|'),v=dg(m[0]).trim(),l=m.slice(1).join('|').trim();if(v===''||!(Number(v)>=0)||!l)bad=true;return [Number(v),tri(l)]});
+   if(opts.length<2||opts.some(function(o){return o[0]>max}))bad=true;
+  }
+  n=crit(c.k,q,c.src,max>=1&&max<=100?max:0,opts,ko);n.max=max;n.bad=bad;return n;
+ });
+}
+function setTotal(){$q('setTotal').textContent=t('set_total')+Array.prototype.reduce.call($q('setList').querySelectorAll('.s-w'),function(a,e){return a+Number(e.value||0)},0)}
+function setFill(list,th,form){
+ $q('setList').innerHTML='';list.forEach(function(c){setItem(copy(c))});
+ $q('setHead').value=form.head.join('\n');$q('setTitle').value=form.title;$q('setTypes').value=form.types.join('\n');$q('setFoot').value=form.foot;
+ $q('setAcc').value=th.acc;$q('setCond').value=th.cond;$q('setRev').value=th.rev;$q('setErr').style.display='none';setTotal();
+}
+function setForm(){var lines=function(i){return $q(i).value.split('\n').map(function(x){return x.trim()}).filter(Boolean)};return {head:lines('setHead'),title:$q('setTitle').value.trim(),types:lines('setTypes'),foot:$q('setFoot').value.trim()}}
+function setDraw(){setFill(PQ_C,PQ_TH,PQ_FORM)}
+function setRelang(){if($q('appShell').dataset.stage!=='set')return;var l=Array.prototype.map.call($q('setList').children,function(d){return d._c});setFill(l,{acc:$q('setAcc').value,cond:$q('setCond').value,rev:$q('setRev').value},setForm())}
+$q('setAdd').onclick=function(){setItem().querySelector('.s-q').focus();setTotal()};
+$q('setList').addEventListener('input',setTotal);
+$q('setList').addEventListener('click',function(e){var b=e.target.closest('.s-del');if(b){b.parentNode.remove();setTotal()}});
+$q('setReset').onclick=function(){setFill(PQ_DEF,thOf(null),FORM_DEF)};
+$q('setSave').onclick=async function(){
+ if(!ME||ME.role!=='director')return;
+ var c=setRead(),form=setForm(),av=$q('setAcc').value,rv=$q('setRev').value,acc=Number(av),rv2=Number(rv),cv=$q('setCond').value,cd=Number(cv),err='';
+ if(!c.length||!form.title||!form.types.length||c.some(function(x){return !pick(x.q)||!(x.max>=1&&x.max<=100)}))err=t('set_e1');
+ else if(c.some(function(x){return x.bad}))err=t('set_e2');
+ else if(av===''||rv===''||cv===''||rv2<0||acc>100||cd>acc||rv2>=cd)err=t('set_e3');
+ $q('setErr').textContent=err;$q('setErr').style.display=err?'block':'none';if(err)return;
+ c.forEach(function(x){delete x.bad;if(x.src===undefined)delete x.src});
+ try{await Store.write('pqcfg_'+ME.incId+'/uni',{c:c,form:form,th:{acc:acc,cond:cd,rev:rv2},by:ME.name,at:Date.now()});var o=formRead();PQ_C=c;PQ_FORM=form;PQ_TH={acc:acc,cond:cd,rev:rv2};headDraw();choiceDraw(o.type,o.dec);pqCritDraw(o.a,o.cn);setFill(c,PQ_TH,form);toast(t('set_saved'))}catch(e){toast(t('e_store'))}
+};
+$q('setLabel').onclick=function(){setStage('label');document.querySelector('.tabs button[data-t="s"]').click()};
+
+/* ---------- send the preliminary decision (editable before sending) ---------- */
+var SD_T={
+ ar:{sd_h:'✉️ إرسال القرار',sd_hint:'يمكنك تعديل نص التقرير قبل إرساله.',sd_text:'نص التقرير',sd_mail:'البريد الإلكتروني للمستلم',sd_phone:'رقم واتساب المستلم',sd_wa:'🟢 إرسال عبر واتساب',sd_gmail:'📧 إرسال عبر Gmail',sd_app:'📨 تطبيق البريد',sd_save:'💾 حفظ التعديل',sd_regen:'↺ استرجاع النص الأصلي',sd_saved:'✅ حُفظ نص التقرير',sd_badm:'⚠️ أدخل بريداً إلكترونياً صحيحاً.',sd_badp:'⚠️ أدخل رقم هاتف صحيحاً.',sd_long:'التقرير طويل: إذا لم يظهر كاملاً فانسخه والصقه في الرسالة.',sd_subj:'قرار التقييم الأولي'},
+ fr:{sd_h:'✉️ Envoyer la décision',sd_hint:'Vous pouvez modifier le rapport avant l’envoi.',sd_text:'Texte du rapport',sd_mail:'E-mail du destinataire',sd_phone:'Numéro WhatsApp',sd_wa:'🟢 Envoyer par WhatsApp',sd_gmail:'📧 Envoyer par Gmail',sd_app:'📨 Application e-mail',sd_save:'💾 Enregistrer le texte',sd_regen:'↺ Texte d’origine',sd_saved:'✅ Rapport enregistré',sd_badm:'⚠️ Saisissez un e-mail valide.',sd_badp:'⚠️ Saisissez un numéro valide.',sd_long:'Rapport long : s’il est tronqué, copiez-le dans le message.',sd_subj:'Décision d’évaluation préliminaire'},
+ en:{sd_h:'✉️ Send the decision',sd_hint:'You can edit the report before sending.',sd_text:'Report text',sd_mail:'Recipient email',sd_phone:'Recipient WhatsApp number',sd_wa:'🟢 Send via WhatsApp',sd_gmail:'📧 Send via Gmail',sd_app:'📨 Mail app',sd_save:'💾 Save changes',sd_regen:'↺ Restore original text',sd_saved:'✅ Report saved',sd_badm:'⚠️ Enter a valid email.',sd_badp:'⚠️ Enter a valid phone number.',sd_long:'Long report: if it is cut off, copy and paste it.',sd_subj:'Preliminary evaluation decision'}
+};
+['ar','fr','en'].forEach(function(l){Object.assign(I18N[l],SD_T[l])});
+function sendHtml(r){
+ var a=function(k,l){return '<a class="sd-a '+k+'" id="sd_'+k+'" target="_blank" rel="noopener">'+t(l)+'</a>'};
+ return '<div class="sd-box"><b>'+t('sd_h')+'</b><div class="n" style="margin:0 0 8px">'+t('sd_hint')+'</div>'+
+ '<label>'+t('sd_text')+'<textarea id="sd_text" rows="12">'+esc(r.letter!=null?r.letter:pqText(r))+'</textarea></label>'+
+ '<label>'+t('sd_mail')+'<input id="sd_to" type="email" dir="ltr" value="'+esc(r.email||'')+'"></label>'+
+ '<label>'+t('sd_phone')+'<input id="sd_ph" type="tel" dir="ltr" value="'+esc(r.phone||'')+'"></label>'+
+ '<div class="sd-grid">'+a('gmail','sd_gmail')+a('app','sd_app')+a('wa','sd_wa')+'<button type="button" class="o" data-pq="copy" data-id="'+r.id+'">'+t('pq_copy')+'</button><button type="button" class="o" data-pq="ldsave" data-id="'+r.id+'">'+t('sd_save')+'</button><button type="button" class="o" data-pq="regen" data-id="'+r.id+'">'+t('sd_regen')+'</button></div><div class="n" id="sd_msg" style="margin:6px 0 0"></div></div>';
+}
+function waNum(raw){var n=dg(raw).replace(/[^\d+]/g,'');if(n.charAt(0)==='+')n=n.slice(1);else if(n.slice(0,2)==='00')n=n.slice(2);else if(n.charAt(0)==='0')n='213'+n.slice(1);return /^\d{9,15}$/.test(n)?n:''}
+function sendWire(r){
+ function links(){
+  var body=$q('sd_text').value,to=$q('sd_to').value.trim(),num=waNum($q('sd_ph').value),su=t('sd_subj')+' — '+r.name,e=encodeURIComponent;
+  if(slugOk(to)){$q('sd_gmail').href='https://mail.google.com/mail/?view=cm&fs=1&to='+e(to)+'&su='+e(su)+'&body='+e(body);$q('sd_app').href='mailto:'+e(to).replace('%40','@')+'?subject='+e(su)+'&body='+e(body)}
+  else{$q('sd_gmail').removeAttribute('href');$q('sd_app').removeAttribute('href')}
+  if(num)$q('sd_wa').href='https://wa.me/'+num+'?text='+e(body);else $q('sd_wa').removeAttribute('href');
+  $q('sd_msg').textContent=e(body).length>1800?t('sd_long'):'';
+ }
+ ['sd_text','sd_to','sd_ph'].forEach(function(i){$q(i).addEventListener('input',function(){if(i==='sd_text')r.letter=this.value;else r[i==='sd_to'?'email':'phone']=this.value.trim();links()})});
+ ['gmail','app','wa'].forEach(function(k){$q('sd_'+k).addEventListener('click',function(ev){links();if(!this.getAttribute('href')){ev.preventDefault();var m=k==='wa';$q('sd_msg').textContent=t(m?'sd_badp':'sd_badm');$q(m?'sd_ph':'sd_to').focus();return}pqStore(r)})});
+ links();
+}
+function pqStore(r){return Store.write('pre_'+ME.incId+'/'+r.id,r).catch(function(){toast(t('e_store'))})}
+
+/* ---------- preliminary stage: three icon tabs ---------- */
+var PT_T={ar:{pt_eval:'تقييم المشروع',pt_list:'الأفكار المدروسة',pt_crit:'المعايير'},fr:{pt_eval:'Évaluer le projet',pt_list:'Idées étudiées',pt_crit:'Critères'},en:{pt_eval:'Evaluate project',pt_list:'Assessed ideas',pt_crit:'Criteria'}};
+['ar','fr','en'].forEach(function(l){Object.assign(I18N[l],PT_T[l])});
+function critViewDraw(){
+ var li_=function(a){return a.map(esc).join('<br>')};
+ $q('pqCritView').innerHTML='<div class="fm-head">'+li_(PQ_FORM.head)+'</div><h2 class="c-title"><span>'+esc(PQ_FORM.title)+'</span></h2><div class="ev-box"><b>'+t('fm_sup')+'</b><br>'+SUPF.map(function(f){return t(f[1])}).join(' · ')+'</div><div class="ev-box"><b>'+t('fm_team')+'</b><br>'+TMF.map(function(f){return t(f[1])}).join(' · ')+'</div>'+PQ_C.map(function(c,i){return '<div class="ev-box"><b>'+(i+1)+'. '+esc(pick(c.q))+'</b> ('+c.max+')'+(c.ko?' ⛔':'')+(c.opt?'<br>'+c.o.map(function(o,j){return esc(optLabel(c,j))}).join('<br>'):'')+'</div>'}).join('')+'<div class="ev-box"><b>'+t('fm_type')+'</b><br>'+li_(PQ_FORM.types)+'</div><p class="n">'+t('set_total')+maxOf(PQ_C)+' · '+t('set_acc')+': '+PQ_TH.acc+' · '+t('set_rev')+': '+PQ_TH.rev+'</p><p class="n" style="white-space:pre-line">'+esc(PQ_FORM.foot)+'</p>';
+}
+function paneMark(k){document.querySelectorAll('#preTabs button').forEach(function(b){b.classList.toggle('on',b.dataset.pane===k)})}
+function setPane(k){$q('preView').dataset.pane=k;paneMark(k);if(k==='crit')critViewDraw()}
+document.querySelectorAll('#preTabs button').forEach(function(b){b.onclick=function(){
+ var k=b.dataset.pane;
+ if(k==='crit'&&ME.role==='director'){setStage('set');return}
+ if($q('appShell').dataset.stage!=='pre')setStage('pre');
+ setPane(k);
+ if(k==='crit')pqCfgLoad().then(critViewDraw).catch(function(){toast(t('e_store'))});
+}});
+
+document.querySelectorAll('[data-stage-go]').forEach(function(b){b.onclick=function(){setStage(b.dataset.stageGo);if(b.dataset.stageGo==='pre')setPane('eval')}});
 
 /* ---------- team tab ---------- */
 function memberRow(a){
@@ -2831,6 +3341,7 @@ async function enter(acc){
  var dir=ME.role==='director';
  document.querySelectorAll('.tabs button').forEach(function(b){var d=b.dataset.t;b.style.display=(d==='team')?(dir?'flex':'none'):((d==='d'||d==='k'||d==='s')&&!dir?'none':'')});
  var mem=ME.role==='member';
+ $q('appShell').classList.toggle('is-dir',ME.role==='director');$q('pqCrit').innerHTML='';PQ_C=JSON.parse(JSON.stringify(PQ_DEF));PQ_TH={acc:60,rev:40};
  $q('appShell').classList.toggle('is-member',mem);pqFill(null);PQ=[];pqListDraw();setStage(mem?'label':'home');
  if(mem)document.querySelectorAll('.tabs button').forEach(function(b){b.style.display=b.dataset.t==='ev'?'flex':'none'});
  $q('pcellWrap').style.display=dir?'':'none';
@@ -2937,7 +3448,7 @@ $q('tmImport').onclick=function(){
 };
 
 var _al=applyLang;
-applyLang=function(l){_al(l);try{modeBadge();chip();if(ME){evDraw();pqRedraw()}if(ME&&ME.role==='director')teamDraw()}catch(e){}};
+applyLang=function(l){_al(l);try{modeBadge();chip();if(ME){evDraw();pqRedraw();setRelang();if($q('preView').dataset.pane==='crit')critViewDraw()}if(ME&&ME.role==='director')teamDraw()}catch(e){}};
 
 /* boot */
 (async function(){
