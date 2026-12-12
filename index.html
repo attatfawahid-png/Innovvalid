@@ -845,6 +845,27 @@ body.lang-fade{opacity:.5; transition:opacity .15s}
 <!-- ====== ANALYSIS TAB ====== -->
 <div class="sec on" id="a">
 
+<div class="c" id="lbCard">
+  <h2 class="c-title"><span data-i18n="lb_h"></span></h2>
+  <p class="n" style="margin-top:0" data-i18n="lb_hint"></p>
+  <label class="up"><span data-i18n="lb_btn"></span><input id="lbFile" type="file" accept=".pptx,.ppsx,.pdf,.docx,.odp,.odt,.txt"></label>
+  <div id="lbMsg" class="n" data-i18n="lb_wait"></div>
+  <div id="lbBox" style="display:none">
+    <label><span data-i18n="lb_name"></span><input id="lbName"></label>
+    <div id="lbCrit"></div>
+    <label><span data-i18n="lb_note"></span><textarea id="lbNote" rows="2"></textarea></label>
+    <h3 style="margin:12px 0 6px;font-size:14px" data-i18n="lb_links"></h3><div id="lbLinks"></div>
+    <div id="lbRes"></div>
+    <div class="row2" style="margin-top:10px">
+      <button type="button" id="lbSave" data-i18n="lb_save"></button>
+      <button type="button" class="o" id="lbCopy" style="margin-top:0" data-i18n="lb_copy"></button>
+      <button type="button" class="o" id="lbReply" style="margin-top:0" data-i18n="lb_reply"></button>
+    </div>
+  </div>
+  <h2 class="c-title" style="margin-top:18px"><span data-i18n="lb_saved"></span></h2>
+  <div id="lbList"></div>
+</div>
+
 <div class="c">
   <h2 class="c-title"><span class="num">1</span><span data-i18n="h_financial">الخطة المالية (ملف Excel)</span></h2>
   <label class="up">
@@ -855,6 +876,7 @@ body.lang-fade{opacity:.5; transition:opacity .15s}
   <div id="fs" data-i18n="no_file">لم يُرفع ملف بعد</div>
 </div>
 
+<div style="display:none" aria-hidden="true">
 <div class="c">
   <h2 class="c-title"><span class="num icon">📄</span><span data-i18n="h_market_doc">قراءة دراسة السوق تلقائياً (اختياري)</span></h2>
   <label class="up">
@@ -923,6 +945,8 @@ body.lang-fade{opacity:.5; transition:opacity .15s}
       <select id="ip"><option value="0" data-i18n="ip_none">لا شيء</option><option value="1" data-i18n="ip_pending">قيد الإيداع</option><option value="2" data-i18n="ip_registered">مسجّلة</option></select>
     </label>
   </div>
+</div>
+
 </div>
 
 <button type="button" id="go" data-i18n="analyze_btn">تحليل الملف</button>
@@ -1182,6 +1206,21 @@ body.lang-fade{opacity:.5; transition:opacity .15s}
     <button class="o" id="imp_cfg" data-i18n="import_criteria">📥 استيراد معايير من حاضنة أخرى</button>
     <input type="file" id="cfgFile" accept=".json" style="display:none">
     <div id="cfgMsg" class="n"></div>
+  </div>
+  <div class="c" id="lsCard">
+    <h2 class="c-title"><span data-i18n="ls_h"></span></h2>
+    <p class="n" style="margin-top:0" data-i18n="ls_hint"></p>
+    <div id="lsList"></div>
+    <button type="button" class="cm-add" id="lsAdd" data-i18n="ls_add"></button>
+    <div class="ev-avg" id="lsTotal" style="margin-top:12px"></div>
+    <div class="g">
+      <label><span data-i18n="ls_ok"></span><input id="lsOk" type="number" min="1" max="100"></label>
+      <label><span data-i18n="ls_mid"></span><input id="lsMid" type="number" min="0" max="99"></label>
+    </div>
+    <label><span data-i18n="ls_fin"></span><input id="lsFin" type="number" min="0" max="90"></label>
+    <div id="lsErr" class="a-err"></div>
+    <button type="button" id="lsSave" data-i18n="ls_save"></button>
+    <button type="button" class="o" id="lsReset" data-i18n="ls_reset"></button>
   </div>
 </div>
 
@@ -2156,9 +2195,10 @@ async function docT(buf){var z=unz(buf),x=await ent(z,"word/document.xml");if(!x
 function xmlOf(x){return new DOMParser().parseFromString(x,"application/xml")}
 function txOf(n){return Array.prototype.map.call(n.getElementsByTagName("*"),function(e){return e.localName==="t"?e.textContent:""}).join("")}
 async function pptT(buf){var z=unz(buf),ns=Object.keys(z.M).filter(function(k){return /^ppt\/slides\/slide\d+\.xml$/.test(k)}).sort(function(a,b){return a.match(/\d+/)[0]-b.match(/\d+/)[0]});if(!ns.length)throw new Error("Invalid pptx");
- var paras=[],tables=[];
+ var paras=[],tables=[],links=[];
  for(var i=0;i<ns.length;i++){
   var d=xmlOf(await ent(z,ns[i])),shapes=[];
+  try{var rl=await ent(z,"ppt/slides/_rels/"+ns[i].split("/").pop()+".rels");(rl||"").replace(/<Relationship\b[^>]*>/g,function(x){if(/hyperlink/.test(x)&&/TargetMode="External"/.test(x)){var m=/Target="([^"]+)"/.exec(x);if(m)links.push({u:m[1].replace(/&amp;/g,"&"),i:i})}return x})}catch(e){}
   Array.prototype.forEach.call(d.getElementsByTagName("*"),function(e){
    if(e.localName==="tbl")tables.push(Array.prototype.map.call(e.querySelectorAll("tr"),function(tr){return Array.prototype.map.call(tr.querySelectorAll("tc"),txOf)}));
    if(!(e.prefix==="p"&&(e.localName==="sp"||e.localName==="graphicFrame")))return;
@@ -2172,7 +2212,7 @@ async function pptT(buf){var z=unz(buf),ns=Object.keys(z.M).filter(function(k){r
   var heads=shapes.filter(function(l){return l.length===1&&l[0].length<70&&headOf(l[0])&&!headOf(l[0]).rest});
   if(heads.length===1)shapes=heads.concat(shapes.filter(function(l){return l!==heads[0]}));
   shapes.forEach(function(l){paras.push.apply(paras,l)});paras.push("\u0001")}
- return{paras:paras,tables:tables}}
+ return{paras:paras,tables:tables,links:links}}
 async function odfT(buf){var z=unz(buf),x=await ent(z,"content.xml");if(!x)throw new Error("Invalid file");return{paras:Array.prototype.filter.call(xmlOf(x).getElementsByTagName("*"),function(e){return e.localName==="p"||e.localName==="h"}).map(function(e){return e.textContent}),tables:[]}}
 async function readDoc(f){
  var ex=(f.name.split(".").pop()||"").toLowerCase();
@@ -3230,6 +3270,269 @@ document.querySelectorAll('#preTabs button').forEach(function(b){b.onclick=funct
 
 document.querySelectorAll('[data-stage-go]').forEach(function(b){b.onclick=function(){setStage(b.dataset.stageGo);if(b.dataset.stageGo==='pre')setPane('eval')}});
 
+/* LBMARK */
+/* ---------- label evaluation from a pitch deck (criteria set per incubator) ---------- */
+var LB_T={
+ ar:{lb_h:'🎯 تقييم الحصول على اللابل من Pitch Deck',lb_hint:'ارفع الـ Pitch Deck (PowerPoint أو PDF أو Word). تقرأ المنصة أقسامه من عناوينها، وتمنح كل معيار علامة حسب محتواه، ثم تعلن هل يستحق اللابل، مع الأسس. المعايير والأوزان والعتبات يضبطها مسؤول كل حاضنة من تبويب «المعايير».',lb_btn:'📎 اختر الـ Pitch Deck',lb_wait:'لم يُرفع ملف بعد',lb_read:'⏳ جارٍ قراءة الملف…',lb_name:'اسم المشروع',lb_total:'المجموع',lb_decision:'القرار',lb_ok:'✅ المشروع يستحق الحصول على اللابل',lb_mid:'🟠 يحتاج تحسينات قبل التقدّم للابل',lb_no:'🔴 لا يستحق اللابل حالياً',lb_ko:'⛔ معيار إقصائي دون الحد: ',lb_note:'ملاحظة اللجنة',lb_save:'💾 حفظ التقييم',lb_copy:'نسخ التقرير',lb_reply:'↪️ إدراج في رد الحاضنة',lb_saved:'🗂️ تقييمات اللابل المحفوظة',lb_empty:'لا توجد تقييمات محفوظة.',lb_basis:'أسس القرار',lb_strong:'نقاط القوة',lb_weak:'ما يجب تحسينه',lb_nohead:'لم يُعثر على قسم بهذا العنوان في الملف.',lb_titleonly:'العنوان موجود لكن لا نص مقروء تحته (قد يكون صوراً أو جداول): راجعه يدوياً.',lb_found:'من الملف: ',lb_loose:'ذُكر في الملف دون قسم مستقل: ',lb_done:'✅ قُرئ الملف وحُسبت العلامات. راجعها وعدّلها إن لزم.',lb_need:'ارفع ملفاً أولاً.',lb_okmsg:'✅ حُفظ التقييم',lb_improve:'أضف أو وسّع قسم «%» بمحتوى مفصل وأرقام وأدلة.',lb_cover:'الفريق (من الغلاف): ',lb_sup:'المؤطرون: ',lb_fin:'التحليل المالي (Excel): ',lb_edit:'العلامات قابلة للتعديل، وتتغير النتيجة والقرار فوراً.',lb_links:'🔗 فحص الروابط في الملف',lb_nolinks:'لم يُعثر على روابط في الملف.',lb_recheck:'🔄 إعادة فحص الروابط',lb_man:'تحقق يدوياً: يعمل',lb_chk:'جارٍ الفحص…',lb_st_ok:'✅ يعمل',lb_st_bad:'❌ لا يعمل / لا يمكن الوصول إليه',lb_st_local:'❌ رابط محلي (localhost): لا يعمل إلا على جهاز الطالب',lb_links_bad:'روابط النموذج الأولي لا تعمل (%): لا يمكن منح اللابل حتى تُصحَّح.',lb_req:'مطلوب',lb_req_long:'🔒 رابط النموذج الأولي: يجب أن يعمل',lb_info:'للمعلومة فقط: لا يؤثر على القرار',lb_links_ok:'كل روابط النموذج الأولي تعمل.',lb_linkko:'⛔ روابط لا تعمل: ',lb_linknote:'الفحص يتحقق من إمكانية الوصول إلى الرابط من جهازك، ولا يرى محتوى الصفحة. إن كان الرابط سليماً ويفشل الفحص فاختر «تحقق يدوياً».',lb_need_deck:'قيّم الـ Pitch Deck أولاً (ارفعه في البطاقة الأولى).',lb_bar:'Pitch Deck',lb_bar_l:'الروابط',lb_final:'القرار النهائي = الـ Pitch Deck + الخطة المالية (Excel)',
+  ls_h:'🎯 معايير تقييم اللابل (Pitch Deck) لحاضنتك',ls_hint:'اضبط المعايير وأوزانها (المجموع 100) والكلمات المفتاحية لعناوين الأقسام (مفصولة بفاصلة) والعتبات. المعيار الإقصائي إذا نال أقل من 40% من وزنه لا يمكن معه منح اللابل.',ls_name:'اسم المعيار',ls_w:'الوزن',ls_kw:'كلمات عناوين القسم (مفصولة بفاصلة)',ls_ko:'معيار إقصائي',ls_lk:'روابط هذا القسم يجب أن تعمل (مثل النموذج الأولي)',ls_del:'🗑️ حذف',ls_add:'+ إضافة معيار',ls_ok:'يستحق اللابل ابتداءً من (%)',ls_mid:'«يحتاج تحسينات» ابتداءً من (%)',ls_save:'💾 حفظ معايير اللابل',ls_reset:'استرجاع الافتراضي (ثم احفظ)',ls_saved:'✅ حُفظت معايير اللابل',ls_e1:'أكمل اسم كل معيار وكلماته المفتاحية، ومجموع الأوزان 100.',ls_e2:'عتبة «تحسينات» يجب أن تكون أقل من عتبة اللابل (0 إلى 100).',ls_total:'مجموع الأوزان: ',ls_fin:'وزن الخطة المالية في القرار النهائي (%)'},
+ fr:{lb_h:'🎯 Évaluation du label à partir du Pitch Deck',lb_hint:'Importez le Pitch Deck (PowerPoint, PDF ou Word). La plateforme lit ses sections par leurs titres, note chaque critère, puis annonce si le projet mérite le label, avec les motifs. Les critères et seuils sont réglés par chaque incubateur dans l’onglet « Critères ».',lb_btn:'📎 Choisir le Pitch Deck',lb_wait:'Aucun fichier',lb_read:'⏳ Lecture du fichier…',lb_name:'Nom du projet',lb_total:'Total',lb_decision:'Décision',lb_ok:'✅ Le projet mérite le label',lb_mid:'🟠 À améliorer avant de candidater',lb_no:'🔴 Ne mérite pas le label pour le moment',lb_ko:'⛔ Critère éliminatoire insuffisant : ',lb_note:'Remarque du comité',lb_save:'💾 Enregistrer',lb_copy:'Copier le rapport',lb_reply:'↪️ Insérer dans la réponse',lb_saved:'🗂️ Évaluations enregistrées',lb_empty:'Aucune évaluation enregistrée.',lb_basis:'Motifs de la décision',lb_strong:'Points forts',lb_weak:'À améliorer',lb_nohead:'Aucune section de ce titre dans le fichier.',lb_titleonly:'Titre présent sans texte lisible (images ou tableaux ?) : à vérifier.',lb_found:'Extrait : ',lb_loose:'Mentionné sans section dédiée : ',lb_done:'✅ Fichier lu et notes calculées. Vérifiez-les.',lb_need:'Importez d’abord un fichier.',lb_okmsg:'✅ Évaluation enregistrée',lb_improve:'Ajoutez ou développez la section « % » (détails, chiffres, preuves).',lb_cover:'Équipe (page de garde) : ',lb_sup:'Encadrants : ',lb_fin:'Analyse financière (Excel) : ',lb_edit:'Les notes sont modifiables ; le résultat change aussitôt.',lb_links:'🔗 Vérification des liens du fichier',lb_nolinks:'Aucun lien trouvé dans le fichier.',lb_recheck:'🔄 Revérifier les liens',lb_man:'Vérifié manuellement : fonctionne',lb_chk:'Vérification…',lb_st_ok:'✅ Fonctionne',lb_st_bad:'❌ Ne fonctionne pas / inaccessible',lb_st_local:'❌ Lien local (localhost) : ne marche que chez l’étudiant',lb_links_bad:'Liens du prototype défaillants (%) : label impossible tant qu’ils ne sont pas corrigés.',lb_req:'requis',lb_req_long:'🔒 Lien du prototype : doit fonctionner',lb_info:'À titre informatif : sans effet sur la décision',lb_links_ok:'Tous les liens du prototype fonctionnent.',lb_linkko:'⛔ Liens défaillants : ',lb_linknote:'La vérification teste l’accès depuis votre appareil, sans lire la page. Si le lien est bon, cochez « vérifié manuellement ».',lb_need_deck:'Évaluez d’abord le Pitch Deck (première carte).',lb_bar:'Pitch Deck',lb_bar_l:'Liens',lb_final:'Décision finale = Pitch Deck + plan financier (Excel)',
+  ls_h:'🎯 Critères du label (Pitch Deck) de votre incubateur',ls_hint:'Réglez critères, poids (total 100), mots-clés des titres (séparés par des virgules) et seuils. Un critère éliminatoire sous 40 % de son poids empêche le label.',ls_name:'Critère',ls_w:'Poids',ls_kw:'Mots-clés des titres de section (virgules)',ls_ko:'Éliminatoire',ls_lk:'Les liens de cette section doivent fonctionner (ex. prototype)',ls_del:'🗑️ Supprimer',ls_add:'+ Ajouter un critère',ls_ok:'Label à partir de (%)',ls_mid:'« À améliorer » à partir de (%)',ls_save:'💾 Enregistrer',ls_reset:'Rétablir par défaut (puis enregistrer)',ls_saved:'✅ Critères du label enregistrés',ls_e1:'Complétez nom et mots-clés ; le total des poids doit être 100.',ls_e2:'Le seuil « à améliorer » doit être inférieur au seuil du label.',ls_total:'Total des poids : ',ls_fin:'Poids du plan financier dans la décision finale (%)'},
+ en:{lb_h:'🎯 Label evaluation from a Pitch Deck',lb_hint:'Upload the Pitch Deck (PowerPoint, PDF or Word). The platform reads its sections by their titles, marks each criterion, then announces whether the project deserves the label, with reasons. Criteria and thresholds are set per incubator in the “Criteria” tab.',lb_btn:'📎 Choose the Pitch Deck',lb_wait:'No file yet',lb_read:'⏳ Reading the file…',lb_name:'Project name',lb_total:'Total',lb_decision:'Decision',lb_ok:'✅ The project deserves the label',lb_mid:'🟠 Needs improvements before applying',lb_no:'🔴 Does not deserve the label yet',lb_ko:'⛔ Eliminatory criterion too low: ',lb_note:'Committee note',lb_save:'💾 Save evaluation',lb_copy:'Copy report',lb_reply:'↪️ Insert into reply',lb_saved:'🗂️ Saved label evaluations',lb_empty:'No saved evaluations.',lb_basis:'Basis of the decision',lb_strong:'Strengths',lb_weak:'To improve',lb_nohead:'No section with this title in the file.',lb_titleonly:'Title found but no readable text under it (images or tables?): check manually.',lb_found:'From the file: ',lb_loose:'Mentioned without its own section: ',lb_done:'✅ File read and marks computed. Review and adjust them.',lb_need:'Upload a file first.',lb_okmsg:'✅ Evaluation saved',lb_improve:'Add or expand the “%” section with details, figures and evidence.',lb_cover:'Team (cover): ',lb_sup:'Supervisors: ',lb_fin:'Financial analysis (Excel): ',lb_edit:'Marks are editable; the result updates instantly.',lb_links:'🔗 Link check',lb_nolinks:'No links found in the file.',lb_recheck:'🔄 Re-check links',lb_man:'Verified manually: works',lb_chk:'Checking…',lb_st_ok:'✅ Works',lb_st_bad:'❌ Not working / unreachable',lb_st_local:'❌ Local link (localhost): only works on the student’s machine',lb_links_bad:'Prototype links not working (%): the label cannot be granted until fixed.',lb_req:'required',lb_req_long:'🔒 Prototype link: must work',lb_info:'Informational only: does not affect the decision',lb_links_ok:'All prototype links work.',lb_linkko:'⛔ Broken links: ',lb_linknote:'The check tests reachability from your device, not the page content. If a link is fine, tick “verified manually”.',lb_need_deck:'Evaluate the Pitch Deck first (first card).',lb_bar:'Pitch Deck',lb_bar_l:'Links',lb_final:'Final decision = Pitch Deck + financial plan (Excel)',
+  ls_h:'🎯 Your incubator’s label criteria (Pitch Deck)',ls_hint:'Set criteria, weights (total 100), section-title keywords (comma separated) and thresholds. An eliminatory criterion under 40% of its weight blocks the label.',ls_name:'Criterion',ls_w:'Weight',ls_kw:'Section title keywords (commas)',ls_ko:'Eliminatory',ls_lk:'Links in this section must work (e.g. prototype)',ls_del:'🗑️ Delete',ls_add:'+ Add criterion',ls_ok:'Label from (%)',ls_mid:'“Needs improvement” from (%)',ls_save:'💾 Save label criteria',ls_reset:'Restore defaults (then save)',ls_saved:'✅ Label criteria saved',ls_e1:'Fill in each name and keywords; weights must total 100.',ls_e2:'The improvement threshold must be below the label threshold.',ls_total:'Total weight: ',ls_fin:'Weight of the financial plan in the final decision (%)'}
+};
+['ar','fr','en'].forEach(function(l){Object.assign(I18N[l],LB_T[l])});
+function LC(k,a,f,e,w,kw,ko,lk){return {k:k,q:[a,f,e],w:w,kw:kw,ko:!!ko,lk:!!lk}}
+var LB_DEF=[
+ LC('gen','العرض العام والمقدمة','Présentation générale et introduction','General presentation and introduction',5,'general presentation,introduction,présentation générale,العرض العام,مقدمة,المقدمة,contact information'),
+ LC('team','الفريق','Équipe','Team',10,'the team,our team,team,équipe,الفريق,فريق العمل,فريق المشروع'),
+ LC('prob','المشكلة المستهدفة','Problème ciblé','Targeted problem',10,'problem,problème,problématique,المشكلة,الإشكالية'),
+ LC('sol','الحل المقترح','Solution proposée','Proposed solution',10,'solution,الحل,الحلول'),
+ LC('inn','الابتكار','Innovation','Innovation',10,'innovation,innovative,ابتكار,الابتكار,الجانب الابتكاري'),
+ LC('proto','النموذج الأولي (المنتج/الخدمة)','Prototype (produit/service)','Prototype (product/service)',15,'prototype,mvp,النموذج الأولي,نموذج أولي,démo',true,true),
+ LC('val','القيمة المضافة','Valeur ajoutée','Added value',5,'added value,value proposition,valeur ajoutée,القيمة المضافة,القيمة المقترحة'),
+ LC('comp','تحليل المنافسة','Analyse concurrentielle','Competitive analysis',10,'competitive,competitor,concurren,المنافسة,المنافسين,swot'),
+ LC('mkt','تحليل السوق المستهدف','Analyse du marché cible','Target market analysis',10,'target market,market analysis,marché cible,étude de marché,السوق المستهدف,تحليل السوق,دراسة السوق'),
+ LC('bm','نموذج الأعمال','Modèle économique','Business model',10,'business model,revenue model,modèle économique,نموذج الأعمال,نموذج العمل',true),
+ LC('road','خارطة الطريق والموارد','Feuille de route et ressources','Roadmap and resources',5,'roadmap,development strategy,feuille de route,خارطة الطريق,استراتيجية التطوير')
+];
+var LB_SG={
+ team:/@|\+?\d{9,}|0[567]\d{8}|\bdr\b|prof|supervis|encadr|مشرف|إشراف|اشراف|ceo|cto|developer|d[ée]velopp|مطور|ing[ée]nieur|\bit\b/i,
+ gen:/logo|tagline|contact|@|slogan|شعار|عنوان|title/i,
+ prob:/\d+\s*%|error|fraud|loss|waste|time|erreur|perte|fraude|خسائر|أخطاء|غش|هدر|وقت|problem/i,
+ sol:/platform|app\b|hardware|software|system|plateforme|logiciel|منصة|تطبيق|نظام|database|interface/i,
+ inn:/\bai\b|artificial|intelligence|facial|iot|blockchain|patent|first|new|brevet|nouveau|ذكاء|براءة|جديد|recognition/i,
+ proto:/prototype|video|vid[ée]o|http|raspberry|arduino|mvp|demo|d[ée]mo|\bqr\b|رابط|فيديو|link/i,
+ val:/cost|time|sustain|saving|efficien|innovation|co[uû]t|gain|[ée]conomi|تكلفة|وقت|استدامة|توفير/i,
+ comp:/strength|weakness|swot|price|prix|compar|zkteco|hikvision|opportunit|threat|نقاط القوة|ضعف|سعر|مقارنة|فرص|تهديد/i,
+ mkt:/\d+\s*%|segment|b2b|b2c|universit|school|compan|clients|customers|cible|target|مدارس|جامعات|شركات|عملاء|الفئة/i,
+ bm:/revenue|pricing|price|subscription|licen[cs]e|commission|dzd|\bda\b|abonnement|chiffre d.affaires|prix|revenu|maintenance|support|دج|اشتراك|إيرادات|تسعير|صيانة/i,
+ road:/month|year|phase|stage|\d+\s*[-–]\s*\d+|short|long|funding|grant|mois|\ban\b|financement|أشهر|سنة|مرحلة|تمويل|human resources|financial resources/i
+};
+var LB_C=copy(LB_DEF),LB_TH={ok:70,mid:50},LB_LIST=[],LB_LINKS=[],LB_WF=30,LB_ID=null,LB_EV={},LB_INFO=null,LB_M=null,LB_NOTE='';
+function lbN(s){return ar(String(s).toLowerCase())}
+function lbKw(c){return String(c.kw||'').split(',').map(function(x){return lbN(x).trim()}).filter(Boolean)}
+function lbHead(line,list){
+ var n=lbN(line).replace(/^[\s\d.\-–•*·▪●■#)(]+/,'').trim();if(!n||n.length>80||n.split(/\s+/).length>9)return -1;
+ for(var i=0;i<list.length;i++){var k=lbKw(list[i]);for(var j=0;j<k.length;j++)if(n.indexOf(k[j])>=0)return i}
+ return -1;
+}
+function lbWords(x){return (x.match(/[\p{L}\p{N}]+/gu)||[]).length}
+function lbExcerpt(x){x=String(x).replace(/\s+/g,' ').trim();return x.slice(0,170)+(x.length>170?'…':'')}
+function lbParse(paras,list){
+ var slides=[[]];paras.forEach(function(p){if(p==='\u0001')slides.push([]);else if(p&&!/^[\s\d٠-٩.\-–()\/|:•]{1,8}$/.test(p))slides[slides.length-1].push(p)});
+ var sec={},seen={},info={title:'',team:[],sups:[]},slideKey=[],linkSec={};
+ var cover=slides[0]||[],pi=cover.findIndex(function(x){return /presented by|pr[ée]sent[ée] par|من إعداد|إعداد|اعداد/i.test(x)});
+ if(pi>0&&cover[pi-1].length<=80)info.title=cover[pi-1].replace(/[:：]\s*$/,'');
+ if(pi>=0)for(var i=pi+1;i<cover.length&&info.team.length<6;i++){if(/^[\p{L}'’. -]{3,40}$/u.test(cover[i])&&!/ministry|university|institute|department|وزارة|جامعة/i.test(cover[i]))info.team.push(cover[i]);else if(!/^\d|:$/.test(cover[i]))break;else if(/^\d/.test(cover[i]))break}
+ var si=cover.findIndex(function(x){return /supervision|encadr|إشراف|اشراف/i.test(x)});
+ if(si>=0){var f=cover[si].replace(/^.*?[:：]/,'').trim();if(f&&f.length<60)info.sups.push(f);for(var j=si+1;j<cover.length&&info.sups.length<4;j++){if(/^(dr|prof|pr\b|د\.|أ\.|الدكتور|الأستاذ)/i.test(cover[j]))info.sups.push(cover[j]);else break}}
+ slides.forEach(function(sl,idx){
+  var heads={};sl.forEach(function(l){var h=lbHead(l,list);if(h>=0)heads[h]=1});
+  if(Object.keys(heads).length>=5)return; /* agenda slide */
+  var cur=-1,first='';
+  sl.forEach(function(l){var h=lbHead(l,list);if(h>=0){cur=h;var k=list[h].k;if(!first)first=k;seen[k]=1;sec[k]=sec[k]||[];return}if(cur>=0){sec[list[cur].k].push(l);(l.match(/(?:https?:\/\/|www\.)[^\s<>"'،]+/gi)||[]).forEach(function(u){linkSec[lbClean(u)]=linkSec[lbClean(u)]||list[cur].k})}});
+  slideKey[idx]=first;
+ });
+ if(info.team.length||info.sups.length){var tk=(list.find(function(c){return c.k==='team'})||{}).k;if(tk){seen[tk]=1;sec[tk]=(sec[tk]||[]).concat(info.team.map(function(n){return n}),info.sups)}}
+ return {slideKey:slideKey,linkSec:linkSec,sec:sec,seen:seen,info:info,full:slides.map(function(x){return x.join('\n')}).join('\n')};
+}
+function lbMark(c,P){
+ var lines=P.sec[c.k],sg=LB_SG[c.k];
+ if(P.seen[c.k]){
+  var text=(lines||[]).join('\n'),w=lbWords(text);
+  if(!w)return {ratio:0.4,flag:'title',ev:''};
+  var r=w<15?0.45:w<40?0.65:0.8;if(sg&&sg.test(text))r+=0.2;else if(w>=40)r+=0.1;
+  return {ratio:Math.min(1,r),flag:'',ev:lbExcerpt(text)};
+ }
+ var kws=lbKw(c).filter(function(k){return k.length>=4}),low=lbN(P.full),hit=kws.find(function(k){return low.indexOf(k)>=0});
+ if(hit){var i=low.indexOf(hit);return {ratio:0.3,flag:'loose',ev:lbExcerpt(P.full.slice(Math.max(0,i-50),i+120))}}
+ return {ratio:0,flag:'none',ev:''};
+}
+function lbMarks(){var m={};LB_C.forEach(function(c){var e=$q('lbm_'+c.k);m[c.k]=e&&e.value!==''?Math.min(c.w,Math.max(0,Number(e.value)||0)):0});return m}
+function lbNeeds(k){var c=LB_C.find(function(x){return x.k===k});return !!c&&(c.lk!=null?c.lk:c.k==='proto')}
+function lbOk(l){return l.st==='ok'||l.man}
+function lbBad(){return LB_LINKS.filter(function(l){return l.req&&!lbOk(l)&&l.st!=='wait'}).length}
+function lbCalc(c,m,th,bl){
+ var tw=c.reduce(function(s,x){return s+x.w},0),tot=c.reduce(function(s,x){return s+(m[x.k]||0)},0),pct=tw?Math.round(tot/tw*100):0;
+ var ko=c.filter(function(x){return x.ko&&(m[x.k]||0)<x.w*0.4});
+ var v=pct>=th.ok&&!ko.length?'ok':pct>=th.mid?'mid':'no';if(bl>0)v='no';
+ return {tot:Math.round(tot*10)/10,tw:tw,pct:pct,ko:ko,v:v,lk:bl||0};
+}
+function lbBasis(c,m,ev){
+ var s=[],w=[];
+ c.forEach(function(x){var r=x.w?(m[x.k]||0)/x.w:0,n=pick(x.q);if(r>=0.7)s.push(n+' ('+(m[x.k]||0)+'/'+x.w+')');else if(r<0.6)w.push(n+' ('+(m[x.k]||0)+'/'+x.w+') — '+t('lb_improve').replace('%',n))});
+ return {s:s,w:w};
+}
+function lbText(r){
+ var c=r.c,res=lbCalc(c,r.m,r.th,(r.links||[]).filter(function(l){return l.req&&!lbOk(l)}).length),b=lbBasis(c,r.m),L=[t('lb_h').replace(/^🎯\s*/,''),t('lb_name')+': '+r.name,'',t('lb_decision')+': '+t('lb_'+res.v)+' — '+res.tot+'/'+res.tw+' ('+res.pct+'%)'];
+ if(res.ko.length)L.push(t('lb_ko')+res.ko.map(function(x){return pick(x.q)}).join('، '));
+ if(res.lk)L.push(t('lb_linkko')+res.lk);
+ (r.links||[]).forEach(function(l){L.push('- '+(l.req?'['+t('lb_req')+'] ':'')+l.u+' : '+t('lb_st_'+(lbOk(l)?'ok':l.st==='local'?'local':'bad')))});
+ L.push('',t('lb_basis')+':');c.forEach(function(x,i){L.push((i+1)+'. '+pick(x.q)+': '+(r.m[x.k]||0)+'/'+x.w+((r.n&&r.n[x.k])?' — '+r.n[x.k]:''))});
+ if(b.s.length)L.push('',t('lb_strong')+':',b.s.map(function(x){return '• '+x}).join('\n'));
+ if(b.w.length)L.push('',t('lb_weak')+':',b.w.map(function(x){return '• '+x}).join('\n'));
+ if(r.note)L.push('',r.note);
+ if(typeof LR!=='undefined'&&LR&&r.fin!=null)L.push('',t('lb_fin')+r.fin+'%');
+ return L.join('\n');
+}
+function lbCrit(c,m,ev,n){
+ m=m||{};ev=ev||{};n=n||{};
+ $q('lbCrit').innerHTML=c.map(function(x,i){var e=ev[x.k]||{},msg=e.flag==='title'?t('lb_titleonly'):e.flag==='none'?t('lb_nohead'):e.flag==='loose'?t('lb_loose')+'«'+e.ev+'»':e.ev?t('lb_found')+'«'+e.ev+'»':'';
+  return '<div class="fm-crit"><label>'+(i+1)+'. '+esc(pick(x.q))+(x.ko?' ⛔':'')+' <span class="n">(/'+x.w+')</span><input type="number" id="lbm_'+x.k+'" min="0" max="'+x.w+'" step="0.5" inputmode="decimal" value="'+(m[x.k]!=null?m[x.k]:'')+'"></label>'+(msg?'<span class="pq-ev">'+esc(msg)+'</span>':'')+'<input id="lbn_'+x.k+'" placeholder="'+esc(t('lb_note'))+'" value="'+esc(n[x.k]||'')+'"></div>'}).join('');
+ lbLive();
+}
+function lbRec(){
+ var m=lbMarks(),n={};LB_C.forEach(function(c){var e=$q('lbn_'+c.k);if(e&&e.value.trim())n[c.k]=e.value.trim()});
+ return {name:$q('lbName').value.trim(),c:LB_C,th:LB_TH,links:copy(LB_LINKS),m:m,n:n,note:$q('lbNote').value.trim(),fin:(typeof LR!=='undefined'&&LR)?LR.s:null};
+}
+function lbLive(){
+ if(!$q('lbCrit').children.length){$q('lbRes').innerHTML='';return}
+ var r=lbRec(),res=lbCalc(LB_C,r.m,LB_TH,lbBad()),col=res.v==='ok'?'var(--ok)':res.v==='mid'?'var(--wr)':'var(--er)',b=lbBasis(LB_C,r.m);
+ $q('lbRes').innerHTML='<div class="pq-res" style="border-color:'+col+'"><b class="big" style="color:'+col+'">'+t('lb_'+res.v)+'</b>'+t('lb_total')+': <b>'+res.tot+' / '+res.tw+' ('+res.pct+'%)</b>'+(res.lk?'<br>'+t('lb_linkko')+res.lk:'')+(res.ko.length?'<br>'+t('lb_ko')+esc(res.ko.map(function(x){return pick(x.q)}).join('، ')):'')+
+  (b.s.length?'<br><b>'+t('lb_strong')+':</b><br>'+b.s.map(function(x){return '• '+esc(x)}).join('<br>'):'')+(b.w.length?'<br><b>'+t('lb_weak')+':</b><br>'+b.w.map(function(x){return '• '+esc(x)}).join('<br>'):'')+'<p class="n" style="margin:8px 0 0">'+t('lb_edit')+'</p></div>';
+}
+function lbListDraw(){
+ $q('lbList').innerHTML=LB_LIST.length?LB_LIST.slice().sort(function(a,b){return b.at-a.at}).map(function(r){var res=lbCalc(r.c,r.m,r.th,(r.links||[]).filter(function(l){return l.req&&!lbOk(l)}).length);return '<div class="ev-li" style="flex-wrap:wrap"><div><b>'+esc(r.name)+'</b><div class="n" style="margin:0">'+res.pct+'% · '+t('lb_'+res.v)+'</div></div><div><button type="button" class="mini" data-lb="open" data-id="'+r.id+'">'+t('open')+'</button> <button type="button" class="mini" data-lb="del" data-id="'+r.id+'">'+t('delete')+'</button></div></div>'}).join(''):'<p class="n" style="margin:0">'+t('lb_empty')+'</p>';
+}
+function lbClean(u){u=String(u).trim().replace(/[.,;:!?)\]»]+$/,'').replace(/^\(+/,'');if(/^www\./i.test(u))u='https://'+u;return u.replace(/\/$/,'')}
+function lbUrls(d,P){
+ var map={},out=[];
+ function add(u,k){u=lbClean(u);if(!/^https?:\/\/./i.test(u))return;if(!map[u]){map[u]={u:u,sec:k||''};out.push(map[u])}else if(!map[u].sec&&k)map[u].sec=k}
+ (d.links||[]).forEach(function(l){add(l.u,P.slideKey[l.i])});
+ (P.full.match(/(?:https?:\/\/|www\.)[^\s<>"'،]+/gi)||[]).forEach(function(u){add(u,P.linkSec[lbClean(u)])});
+ out=out.filter(function(x){return !out.some(function(v){return v!==x&&v.u.length>x.u.length&&v.u.indexOf(x.u)===0})});
+ out.forEach(function(x){x.req=lbNeeds(x.sec)});
+ return out.sort(function(a,b){return (b.req?1:0)-(a.req?1:0)});
+}
+async function lbCheck(u){
+ var host=u.replace(/^https?:\/\//i,'').split(/[\/?#]/)[0].replace(/:\d+$/,'').toLowerCase();
+ if(host==='localhost'||/^(127\.|0\.0\.0\.0|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(host)||host==='[::1]'||/\.local$/.test(host))return 'local';
+ var ac=new AbortController(),tm=setTimeout(function(){ac.abort()},9000);
+ try{await fetch(u,{mode:'no-cors',signal:ac.signal,cache:'no-store'});clearTimeout(tm);return 'ok'}catch(e){clearTimeout(tm);return 'bad'}
+}
+function lbLinksDraw(){
+ var h='';
+ if(!LB_LINKS.length)h='<p class="n" style="margin:0">'+t('lb_nolinks')+'</p>';
+ else h=LB_LINKS.map(function(l,i){var ok=lbOk(l);return '<div class="ev-box" style="direction:ltr;text-align:left"><div style="word-break:break-all;font-size:12.5px">'+esc(l.u)+'</div><div style="direction:'+(LANG==='ar'?'rtl':'ltr')+';text-align:start;font-size:12px;margin-top:2px;color:'+(l.req?'var(--er)':'inherit')+'">'+(l.req?t('lb_req_long'):t('lb_info'))+'</div><div style="direction:'+(LANG==='ar'?'rtl':'ltr')+';text-align:start;margin-top:4px"><b style="color:var(--'+(ok?'ok':l.st==='wait'?'wr':'er')+')">'+(l.st==='wait'?t('lb_chk'):ok&&l.st!=='ok'?t('lb_st_ok')+' ✍️':t('lb_st_'+(l.st==='ok'?'ok':l.st==='local'?'local':'bad')))+'</b>'+(l.st==='ok'||l.st==='wait'?'':' <label style="display:inline-flex;gap:6px;align-items:center;font-weight:400"><input type="checkbox" data-lk="'+i+'"'+(l.man?' checked':'')+' style="width:18px;height:18px;margin:0"> '+t('lb_man')+'</label>')+'</div></div>'}).join('')+'<p class="n">'+t('lb_linknote')+'</p><button type="button" class="o" id="lbRecheck">'+t('lb_recheck')+'</button>';
+ $q('lbLinks').innerHTML=h;
+ var b=$q('lbRecheck');if(b)b.onclick=function(){lbRun(LB_LINKS.map(function(l){return {u:l.u,sec:l.sec,req:l.req}}))};
+}
+async function lbRun(urls){
+ LB_LINKS=urls.map(function(x){return {u:x.u,sec:x.sec,req:x.req,st:'wait',man:false}});lbLinksDraw();lbLive();
+ await Promise.all(LB_LINKS.map(async function(l){l.st=await lbCheck(l.u);lbLinksDraw();lbLive()}));
+}
+$q('lbLinks').addEventListener('change',function(e){var i=e.target.dataset.lk;if(i==null)return;LB_LINKS[i].man=e.target.checked;lbLinksDraw();lbLive()});
+function lbRedraw(){if(!$q('lbCrit'))return;var r=$q('lbCrit').children.length?lbRec():null;lbCrit(LB_C,r&&r.m,LB_EV,r&&r.n);lbListDraw();if($q('lsList').children.length)lsDraw()}
+async function lbLoad(){
+ if(!ME||ME.role==='member')return;
+ var d=await Store.read('lbcfg_'+ME.incId+'/main');
+ LB_C=copy(d&&d.c&&d.c.length?d.c:LB_DEF);LB_WF=d&&d.wf!=null?d.wf:30;LB_TH=d&&d.th?{ok:d.th.ok,mid:d.th.mid}:{ok:70,mid:50};
+ var l=ME.role==='cell'?await Store.list('lbl_'+ME.incId,'cellId',ME.cellKey):await Store.list('lbl_'+ME.incId);
+ LB_LIST=l.map(function(o){delete o._id;return o});lbListDraw();
+ if(!LB_ID&&!LB_INFO){lbCrit(LB_C,null,{},null);$q('lbCrit').innerHTML='';$q('lbRes').innerHTML=''}
+ if($q('lsList').children.length)lsDraw();
+}
+$q('lbFile').onchange=async function(e){
+ var f=e.target.files[0];if(!f)return;var msg=$q('lbMsg');msg.textContent=t('lb_read');
+ try{
+  if(!LB_C.length)await lbLoad();
+  var d=await readDoc(f),P=lbParse(d.paras,LB_C),m={},ev={};
+  LB_C.forEach(function(c){var x=lbMark(c,P);m[c.k]=Math.round(x.ratio*c.w*10)/10;ev[c.k]={flag:x.flag,ev:x.ev}});
+  var urls=lbUrls(d,P);LB_ID=null;LB_EV=ev;LB_INFO=P.info;$q('lbName').value=P.info.title||f.name.replace(/\.[^.]+$/,'');$q('lbNote').value='';
+  $q('lbBox').style.display='block';lbCrit(LB_C,m,ev,{});
+  lbRun(urls);
+  var extra=[];if(P.info.team.length)extra.push(t('lb_cover')+P.info.team.join('، '));if(P.info.sups.length)extra.push(t('lb_sup')+P.info.sups.join('، '));
+  msg.textContent=t('lb_done')+(extra.length?' · '+extra.join(' · '):'');
+ }catch(er){msg.textContent='⚠️ '+er.message}
+};
+['lbName','lbNote'].forEach(function(i){$q(i).addEventListener('input',lbLive)});
+$q('lbCrit').addEventListener('input',lbLive);
+$q('lbSave').onclick=async function(){
+ if(!$q('lbCrit').children.length){toast(t('lb_need'));return}
+ var r=lbRec();if(!r.name){$q('lbName').focus();return}
+ var old=LB_LIST.find(function(x){return x.id===LB_ID});
+ r.id=old?old.id:'l'+rnd(12);r.cellId=old?old.cellId:ME.cellKey;r.cellName=old?old.cellName:ME.cellName;r.by=ME.name;r.at=Date.now();r.c=copy(r.c);
+ try{await Store.write('lbl_'+ME.incId+'/'+r.id,r);if(old)LB_LIST[LB_LIST.indexOf(old)]=r;else LB_LIST.push(r);LB_ID=r.id;lbListDraw();toast(t('lb_okmsg'))}catch(e){toast(t('e_store'))}
+};
+$q('lbCopy').onclick=function(){if(!$q('lbCrit').children.length)return;cpy2(lbText(lbRec()),function(){toast(t('copied_ok'))},function(){})};
+$q('lbReply').onclick=function(){
+ if(!$q('lbCrit').children.length)return;var r=lbRec();
+ if(!$q('mp').value)$q('mp').value=r.name;
+ $q('lt').value=($q('lt').value?$q('lt').value+'\n\n':'')+lbText(r);toast(t('lb_okmsg'));$q('lt').scrollIntoView({behavior:'smooth',block:'center'});
+};
+$q('lbList').addEventListener('click',async function(e){
+ var b=e.target.closest('[data-lb]');if(!b)return;var r=LB_LIST.find(function(x){return x.id===b.dataset.id});if(!r)return;
+ if(b.dataset.lb==='open'){LB_ID=r.id;LB_C=LB_C;$q('lbBox').style.display='block';$q('lbName').value=r.name;$q('lbNote').value=r.note||'';LB_EV={};
+  var keep=LB_C,keepTh=LB_TH;LB_C=r.c;LB_TH=r.th;LB_LINKS=copy(r.links||[]);lbLinksDraw();lbCrit(r.c,r.m,{},r.n);LB_C=keep;LB_TH=keepTh;$q('lbCrit').dataset.snap='1';$q('lbBox').scrollIntoView({behavior:'smooth'})}
+ else if(b.dataset.lb==='del'){
+  if(!b.dataset.c){b.dataset.c=1;b.textContent=t('confirm_delete');setTimeout(function(){b.dataset.c='';b.textContent=t('delete')},3000);return}
+  try{await Store.del('lbl_'+ME.incId+'/'+r.id);LB_LIST.splice(LB_LIST.indexOf(r),1);lbListDraw()}catch(er){toast(t('e_store'))}}
+});
+/* settings editor (director) */
+function lsItem(c){
+ var d=document.createElement('div');d.className='set-item';c=d._c=c||LC('x'+rnd(8),'','','',5,'',false);
+ d.innerHTML='<div class="set-row"><label>'+t('ls_name')+'<input class="s-q" value="'+esc(pick(c.q))+'"></label><label>'+t('ls_w')+'<input class="s-w" type="number" min="1" max="100" value="'+c.w+'"></label></div><label>'+t('ls_kw')+'<input class="s-k" value="'+esc(c.kw)+'"></label><label class="set-ko"><input type="checkbox" class="s-ko"'+(c.ko?' checked':'')+'> '+t('ls_ko')+'</label><label class="set-ko"><input type="checkbox" class="s-lk"'+((c.lk!=null?c.lk:c.k==='proto')?' checked':'')+'> '+t('ls_lk')+'</label><button type="button" class="mini s-del" style="margin-top:8px">'+t('ls_del')+'</button>';
+ $q('lsList').appendChild(d);return d;
+}
+function lsRead(){return Array.prototype.map.call($q('lsList').children,function(d){var c=d._c,q=d.querySelector('.s-q').value.trim();return {k:c.k,q:q===pick(c.q)?c.q:[q,q,q],w:Number(d.querySelector('.s-w').value),kw:d.querySelector('.s-k').value.trim(),ko:d.querySelector('.s-ko').checked,lk:d.querySelector('.s-lk').checked}})}
+function lsTotal(){$q('lsTotal').textContent=t('ls_total')+Array.prototype.reduce.call($q('lsList').querySelectorAll('.s-w'),function(a,e){return a+Number(e.value||0)},0)+' / 100'}
+function lsFill(list,th){$q('lsList').innerHTML='';list.forEach(function(c){lsItem(copy(c))});$q('lsFin').value=LB_WF;$q('lsOk').value=th.ok;$q('lsMid').value=th.mid;$q('lsErr').style.display='none';lsTotal()}
+function lsDraw(){lsFill(LB_C,LB_TH)}
+$q('lsAdd').onclick=function(){lsItem().querySelector('.s-q').focus();lsTotal()};
+$q('lsList').addEventListener('input',lsTotal);
+$q('lsList').addEventListener('click',function(e){var b=e.target.closest('.s-del');if(b){b.parentNode.remove();lsTotal()}});
+$q('lsReset').onclick=function(){lsFill(LB_DEF,{ok:70,mid:50})};
+$q('lsSave').onclick=async function(){
+ if(!ME||ME.role!=='director')return;
+ var c=lsRead(),ok=Number($q('lsOk').value),mid=Number($q('lsMid').value),err='';
+ if(!c.length||c.some(function(x){return !pick(x.q)||!x.kw||!(x.w>0)})||Math.abs(c.reduce(function(a,x){return a+x.w},0)-100)>0.001)err=t('ls_e1');
+ else if(!(Number($q('lsFin').value)>=0&&Number($q('lsFin').value)<=90))err=t('ls_e2');
+ else if($q('lsOk').value===''||$q('lsMid').value===''||mid<0||ok>100||mid>=ok)err=t('ls_e2');
+ $q('lsErr').textContent=err;$q('lsErr').style.display=err?'block':'none';if(err)return;
+ try{await Store.write('lbcfg_'+ME.incId+'/main',{c:c,th:{ok:ok,mid:mid},wf:Number($q('lsFin').value),by:ME.name,at:Date.now()});LB_C=c;LB_WF=Number($q('lsFin').value);LB_TH={ok:ok,mid:mid};lsFill(c,LB_TH);if($q('lbCrit').children.length&&!$q('lbCrit').dataset.snap){var r=lbRec();lbCrit(LB_C,r.m,LB_EV,r.n)}toast(t('ls_saved'))}catch(e){toast(t('e_store'))}
+};
+document.querySelector('.tabs button[data-t="s"]').addEventListener('click',function(){lbLoad().then(lsDraw).catch(function(){})});
+var _ssLb=setStage;setStage=function(s){_ssLb(s);if(s==='label')lbLoad().catch(function(){toast(t('e_store'))})};
+
+
+/* final label decision = pitch deck + financial plan (Excel); market, competitors and innovation come from the deck */
+function run2(){
+ if(!$q('lbCrit').children.length){msg(t('lb_need_deck'));return}
+ if(!W){msg(t('file_need'));return}
+ msg('');
+ var R=analyze(),I=R.I,F=R.F,finCrit=I.some(function(x){return x.t==='e'}),fe=I.filter(function(x){return x.t==='e'}).length;
+ var r=lbRec(),bad=lbBad(),res=lbCalc(LB_C,r.m,LB_TH,bad);
+ LB_C.forEach(function(c){var ratio=c.w?(r.m[c.k]||0)/c.w:0,n=pick(c.q);I.push({t:ratio>=0.7?'k':(ratio<0.4&&c.ko)?'e':'w',x:n+': '+(r.m[c.k]||0)+'/'+c.w+(ratio>=0.7?'':' — '+t('lb_improve').replace('%',n))})});
+ if(bad)I.push({t:'e',x:t('lb_links_bad').replace('%',bad)});else if(reqN)I.push({t:'k',x:t('lb_links_ok')});
+ var wf=LB_WF/100,finPct=Math.round(F/40*100),raw=Math.round(wf*finPct+(1-wf)*res.pct),s=raw,caps=[],need=[];
+ if(finCrit){var cp=cfg.strict?40:54;if(s>cp)caps.push(t('bs_cap_fin').replace('%n',fe).replace('%c',cp));s=Math.min(s,cp);need.push(t('bs_need_fin').replace('%n',fe))}
+ if(res.ko.length){var ck=cfg.ready-1;if(s>ck)caps.push(t('bs_cap_ko').replace('%l',res.ko.map(function(x){return pick(x.q)}).join('، ')).replace('%c',ck));s=Math.min(s,ck);need.push(t('bs_need_ko').replace('%l',res.ko.map(function(x){return pick(x.q)}).join('، ')))}
+ if(bad){var cb=cfg.mid-1;if(s>cb)caps.push(t('bs_cap_lk').replace('%n',bad).replace('%c',cb));s=Math.min(s,cb);need.push(t('bs_need_lk').replace('%n',bad))}
+ if(raw<cfg.ready)need.push(t('bs_need_score').replace('%r',cfg.ready).replace('%s',raw));
+ var col=s>=cfg.ready?"var(--ok)":s>=cfg.mid?"var(--wr)":"var(--er)",vd=s>=cfg.ready?t('verdict_ready_txt'):s>=cfg.mid?t('verdict_mid_txt'):t('verdict_bad_txt');
+ $("sc").textContent=s+"%";$("sc").style.color=col;$("vd").textContent=vd;
+ function bar(n,v,mx){return '<div class="row"><span>'+n+'</span><span>'+v+'/'+mx+'</span></div><div class="b"><i style="width:'+v/mx*100+'%;background:'+(v/mx>.7?"var(--ok)":v/mx>.5?"var(--wr)":"var(--er)")+'"></i></div>'}
+ var reqN=LB_LINKS.filter(function(l){return l.req}).length,okL=reqN-bad;
+ $("bars").innerHTML=bar(t('bar_fin'),F,40)+bar(t('lb_bar'),res.tot,res.tw)+(reqN?bar(t('lb_bar_l'),okL,reqN):'')+'<div class="ev-box" style="margin-top:12px"><b>'+t('bs_h')+'</b><br>'+t('bs_calc').replace('%a',100-LB_WF).replace('%p',res.pct).replace('%b',LB_WF).replace('%f',finPct).replace('%r',raw)+'<br>'+t('bs_th').replace('%g',cfg.ready).replace('%m',cfg.mid)+(caps.length?'<br><b>'+t('bs_caps')+'</b><br>'+caps.map(function(x){return '• '+esc(x)}).join('<br>')+'<br>'+t('bs_final').replace('%s',s):'')+'</div>'+(s<cfg.ready?'<div class="ev-box"><b>'+t('bs_need')+'</b><br>'+need.map(function(x){return '• '+esc(x)}).join('<br>')+'</div>':'<div class="ev-box"><b>'+t('bs_ready')+'</b></div>');
+ I.sort(function(x,y){return "ewk".indexOf(x.t)-"ewk".indexOf(y.t)});
+ $("is").innerHTML=I.map(function(x){return '<div class="i '+x.t+'">'+(x.t=="e"?"🔴 ":x.t=="w"?"🟠 ":"🟢 ")+esc(x.x)+'</div>'}).join("");
+ fname=fname||r.name;
+ rep=(LANG==='ar'?"المشروع: ":LANG==='fr'?"Projet : ":"Project: ")+r.name+"\n"+(LANG==='ar'?"نسبة الجاهزية: ":LANG==='fr'?"Score : ":"Readiness: ")+s+"% - "+vd+"\n"+I.map(function(x){return "- "+x.x}).join("\n");
+ var pc=LB_C.find(function(c){return c.k==='proto'}),pr=pc&&pc.w?(r.m.proto||0)/pc.w:0;
+ LR={s:s,vd:vd,I:I,F:F,M:res.pct,Q:0};LF={s:s,pt:pr>=0.7?2:pr>=0.4?1:0,iv:0,loi:0,nc:0,src:0,fe:fe,tm:(LB_INFO&&LB_INFO.team.length)||0};
+ if(!$("mp").value)$("mp").value=r.name;bl();autosave();
+ $("res").style.display="block";$("res").scrollIntoView({behavior:"smooth"});
+ var ck=(window.ME_GET&&ME_GET())?ME_GET().cellKey:"",cn=(window.ME_GET&&ME_GET())?ME_GET().cellName:"",ex=P.findIndex(function(p){return p.n===fname&&(p.c||ck)===ck}),o={n:fname,s:s,o:ex>-1?P[ex].o:"",c:ck,cn:cn};if(ex>-1)P[ex]=o;else P.push(o);sv("lc_p",P);draw();
+}
+$("go").onclick=run2;
+
+var BS_T={
+ ar:{bs_h:'📐 على أي أساس صدر القرار؟',bs_calc:'الحساب: Pitch Deck %a% × %p + الخطة المالية %b% × %f = %r%',bs_th:'العتبات: جاهز للابل من %g%، «يحتاج تحسين» من %m%، وأقل منها «غير جاهز».',bs_caps:'قيود خفّضت النتيجة:',bs_cap_fin:'%n خطأ مالي حرج في الخطة المالية يحدّ النتيجة بـ %c% مهما كانت علامة الـ Pitch Deck.',bs_cap_ko:'معيار إقصائي دون 40% من وزنه (%l) يحدّ النتيجة بـ %c%.',bs_cap_lk:'%n رابط نموذج أولي لا يعمل يحدّ النتيجة بـ %c%.',bs_final:'النتيجة النهائية بعد القيود: %s%',bs_need:'ليصبح الملف جاهزاً للابل يلزم:',bs_need_fin:'تصحيح %n خطأ مالي حرج في ملف Excel (انظر الملاحظات بالأحمر أدناه).',bs_need_ko:'رفع المعيار الإقصائي: %l.',bs_need_lk:'إصلاح %n رابط نموذج أولي لا يعمل (أو تأكيده يدوياً).',bs_need_score:'بلوغ نتيجة %r% على الأقل (الحالية قبل القيود: %s%).',bs_ready:'✅ تحققت كل الشروط: لا قيود مطبقة والنتيجة فوق عتبة «جاهز».'},
+ fr:{bs_h:'📐 Sur quelle base la décision ?',bs_calc:'Calcul : Pitch Deck %a% % × %p + plan financier %b% % × %f = %r %',bs_th:'Seuils : prêt à partir de %g %, « à améliorer » à partir de %m %, en dessous « pas prêt ».',bs_caps:'Plafonds appliqués :',bs_cap_fin:'%n erreur(s) financière(s) critique(s) limitent le score à %c % quelle que soit la note du Pitch Deck.',bs_cap_ko:'Critère éliminatoire sous 40 % de son poids (%l) : score limité à %c %.',bs_cap_lk:'%n lien(s) de prototype défaillant(s) : score limité à %c %.',bs_final:'Score final après plafonds : %s %',bs_need:'Pour être prêt pour le label il faut :',bs_need_fin:'Corriger %n erreur(s) financière(s) critique(s) dans l’Excel (voir les remarques en rouge).',bs_need_ko:'Relever le critère éliminatoire : %l.',bs_need_lk:'Réparer %n lien(s) de prototype (ou le confirmer manuellement).',bs_need_score:'Atteindre au moins %r % (actuel avant plafonds : %s %).',bs_ready:'✅ Toutes les conditions sont remplies.'},
+ en:{bs_h:'📐 On what basis was this decided?',bs_calc:'Calculation: Pitch Deck %a% × %p + financial plan %b% × %f = %r%',bs_th:'Thresholds: ready from %g%, “needs improvement” from %m%, below that “not ready”.',bs_caps:'Caps applied:',bs_cap_fin:'%n critical financial error(s) cap the score at %c% whatever the Pitch Deck mark.',bs_cap_ko:'Eliminatory criterion below 40% of its weight (%l): score capped at %c%.',bs_cap_lk:'%n broken prototype link(s): score capped at %c%.',bs_final:'Final score after caps: %s%',bs_need:'To be ready for the label you need:',bs_need_fin:'Fix %n critical financial error(s) in the Excel file (see the red notes below).',bs_need_ko:'Raise the eliminatory criterion: %l.',bs_need_lk:'Fix %n broken prototype link(s) (or confirm manually).',bs_need_score:'Reach at least %r% (currently %s% before caps).',bs_ready:'✅ All conditions are met.'}
+};
+['ar','fr','en'].forEach(function(l){Object.assign(I18N[l],BS_T[l])});
+
 /* ---------- team tab ---------- */
 function memberRow(a){
  return '<div class="mrow"><div><b>'+esc(a.name)+'</b> <span class="n">'+esc(a.email)+(a.phone?' · '+esc(a.phone):'')+'</span>'+(a.active===false?' <span class="badge-off">'+t('tm_off')+'</span>':'')+'</div>'+
@@ -3448,7 +3751,7 @@ $q('tmImport').onclick=function(){
 };
 
 var _al=applyLang;
-applyLang=function(l){_al(l);try{modeBadge();chip();if(ME){evDraw();pqRedraw();setRelang();if($q('preView').dataset.pane==='crit')critViewDraw()}if(ME&&ME.role==='director')teamDraw()}catch(e){}};
+applyLang=function(l){_al(l);try{modeBadge();chip();if(ME){evDraw();pqRedraw();lbRedraw();setRelang();if($q('preView').dataset.pane==='crit')critViewDraw()}if(ME&&ME.role==='director')teamDraw()}catch(e){}};
 
 /* boot */
 (async function(){
